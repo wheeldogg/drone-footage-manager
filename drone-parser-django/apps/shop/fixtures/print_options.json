@@ -1,0 +1,196 @@
+[
+  {
+    "model": "shop.printsize",
+    "pk": 1,
+    "fields": {
+      "name": "A4",
+      "width_cm": 21,
+      "height_cm": 30,
+      "price_modifier": "0.00",
+      "is_active": true,
+      "sort_order": 1
+    }
+  },
+  {
+    "model": "shop.printsize",
+    "pk": 2,
+    "fields": {
+      "name": "A3",
+      "width_cm": 30,
+      "height_cm": 42,
+      "price_modifier": "15.00",
+      "is_active": true,
+      "sort_order": 2
+    }
+  },
+  {
+    "model": "shop.printsize",
+    "pk": 3,
+    "fields": {
+      "name": "A2",
+      "width_cm": 42,
+      "height_cm": 59,
+      "price_modifier": "35.00",
+      "is_active": true,
+      "sort_order": 3
+    }
+  },
+  {
+    "model": "shop.printsize",
+    "pk": 4,
+    "fields": {
+      "name": "50x70cm",
+      "width_cm": 50,
+      "height_cm": 70,
+      "price_modifier": "50.00",
+      "is_active": true,
+      "sort_order": 4
+    }
+  },
+  {
+    "model": "shop.printsize",
+    "pk": 5,
+    "fields": {
+      "name": "70x100cm",
+      "width_cm": 70,
+      "height_cm": 100,
+      "price_modifier": "85.00",
+      "is_active": true,
+      "sort_order": 5
+    }
+  },
+  {
+    "model": "shop.printsize",
+    "pk": 6,
+    "fields": {
+      "name": "Square 30x30cm",
+      "width_cm": 30,
+      "height_cm": 30,
+      "price_modifier": "10.00",
+      "is_active": true,
+      "sort_order": 6
+    }
+  },
+  {
+    "model": "shop.printsize",
+    "pk": 7,
+    "fields": {
+      "name": "Square 50x50cm",
+      "width_cm": 50,
+      "height_cm": 50,
+      "price_modifier": "40.00",
+      "is_active": true,
+      "sort_order": 7
+    }
+  },
+  {
+    "model": "shop.printmaterial",
+    "pk": 1,
+    "fields": {
+      "name": "Matte Paper",
+      "description": "Premium 310gsm matte fine art paper with a smooth, non-reflective finish. Ideal for detailed photographs.",
+      "price_multiplier": "1.00",
+      "is_active": true,
+      "sort_order": 1
+    }
+  },
+  {
+    "model": "shop.printmaterial",
+    "pk": 2,
+    "fields": {
+      "name": "Lustre Paper",
+      "description": "Professional 270gsm lustre paper with a slight sheen. Perfect balance between matte and glossy.",
+      "price_multiplier": "1.10",
+      "is_active": true,
+      "sort_order": 2
+    }
+  },
+  {
+    "model": "shop.printmaterial",
+    "pk": 3,
+    "fields": {
+      "name": "Glossy Paper",
+      "description": "Vibrant 260gsm glossy paper with high color saturation and reflective surface.",
+      "price_multiplier": "1.05",
+      "is_active": true,
+      "sort_order": 3
+    }
+  },
+  {
+    "model": "shop.printmaterial",
+    "pk": 4,
+    "fields": {
+      "name": "Fine Art Cotton",
+      "description": "Museum-grade 340gsm cotton rag paper. Archival quality with a textured surface.",
+      "price_multiplier": "1.35",
+      "is_active": true,
+      "sort_order": 4
+    }
+  },
+  {
+    "model": "shop.printmaterial",
+    "pk": 5,
+    "fields": {
+      "name": "Canvas",
+      "description": "Premium 380gsm poly-cotton canvas with a natural texture. Gallery-wrapped on wooden stretcher bars.",
+      "price_multiplier": "1.50",
+      "is_active": true,
+      "sort_order": 5
+    }
+  },
+  {
+    "model": "shop.frameoption",
+    "pk": 1,
+    "fields": {
+      "name": "Black Wood",
+      "description": "Classic black wooden frame with a slim profile. Includes UV-protective glass.",
+      "price": "45.00",
+      "is_active": true,
+      "sort_order": 1
+    }
+  },
+  {
+    "model": "shop.frameoption",
+    "pk": 2,
+    "fields": {
+      "name": "White Wood",
+      "description": "Clean white wooden frame with a modern look. Includes UV-protective glass.",
+      "price": "45.00",
+      "is_active": true,
+      "sort_order": 2
+    }
+  },
+  {
+    "model": "shop.frameoption",
+    "pk": 3,
+    "fields": {
+      "name": "Natural Oak",
+      "description": "Warm natural oak frame with visible wood grain. Includes UV-protective glass.",
+      "price": "55.00",
+      "is_active": true,
+      "sort_order": 3
+    }
+  },
+  {
+    "model": "shop.frameoption",
+    "pk": 4,
+    "fields": {
+      "name": "Black Aluminium",
+      "description": "Sleek black aluminium frame with ultra-slim profile. Includes museum glass.",
+      "price": "65.00",
+      "is_active": true,
+      "sort_order": 4
+    }
+  },
+  {
+    "model": "shop.frameoption",
+    "pk": 5,
+    "fields": {
+      "name": "Float Frame",
+      "description": "Modern float frame that creates a floating effect. Print appears suspended within the frame.",
+      "price": "85.00",
+      "is_active": true,
+      "sort_order": 5
+    }
+  }
+]

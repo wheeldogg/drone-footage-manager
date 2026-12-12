@@ -1,0 +1,228 @@
+{% extends 'base.html' %}
+{% load gallery_tags %}
+
+{% block title %}{{ photo.session.location_name }} — Kerry Drone Photography{% endblock %}
+
+{% block extra_head %}
+<meta property="og:title" content="{{ photo.session.location_name }} — Kerry Drone Photography" />
+<meta property="og:type" content="website" />
+{% photo_url photo 'web' as og_url %}
+{% if og_url %}<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ og_url }}" />{% endif %}
+{% endblock %}
+
+{% block content %}
+{% photo_url photo 'web' as main_url %}
+<div class="max-w-7xl mx-auto">
+    <!-- Top nav -->
+    <div class="flex items-center justify-between mb-6">
+        <nav class="flex items-center space-x-2 text-sm text-gray-400">
+            <a href="{% url 'gallery:photo-list' %}" class="hover:text-gray-700">Gallery</a>
+            <span>/</span>
+            <a href="{% url 'gallery:photo-list' %}?session={{ photo.session.slug }}" class="hover:text-gray-700">{{ photo.session.location_name }}</a>
+        </nav>
+
+        <!-- Prev / Next -->
+        <div class="flex items-center gap-2">
+            {% if prev_photo_pk %}
+                <a href="{% url 'gallery:photo-detail' prev_photo_pk %}"
+                   class="p-2 bg-white border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors"
+                   title="Previous photo">
+                    <svg class="w-4 h-4 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                </a>
+            {% endif %}
+            {% if next_photo_pk %}
+                <a href="{% url 'gallery:photo-detail' next_photo_pk %}"
+                   class="p-2 bg-white border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors"
+                   title="Next photo">
+                    <svg class="w-4 h-4 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                </a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+        <!-- Main Image (3/5) -->
+        <div class="lg:col-span-3">
+            <div class="bg-gray-900 rounded-xl overflow-hidden">
+                {% if main_url %}
+                    <img src="{{ main_url }}"
+                         alt="{{ photo.caption|default:photo.session.location_name }}"
+                         class="w-full h-auto max-h-[80vh] object-contain mx-auto" />
+                {% else %}
+                    <div class="w-full aspect-[4/3] flex items-center justify-center text-gray-500">
+                        <div class="text-center">
+                            <span class="text-5xl">☁️</span>
+                            <p class="mt-3 text-sm">Photo syncing from cloud</p>
+                            <p class="text-xs text-gray-600 mt-1">Available soon</p>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+
+            {% if photo.caption %}
+            <p class="mt-4 text-gray-600 text-lg italic">{{ photo.caption }}</p>
+            {% endif %}
+
+            <!-- Staff controls -->
+            {% if is_staff %}
+            <div class="mt-4 flex items-center gap-4 p-3 bg-gray-50 rounded-lg text-sm">
+                <span class="text-gray-400 text-xs">Staff:</span>
+                <div class="flex items-center gap-1">
+                    {% if photo.is_featured %}
+                    <button hx-post="{% url 'gallery:toggle-featured' photo.pk %}"
+                            hx-swap="outerHTML"
+                            class="text-yellow-400 hover:text-yellow-500 transition-colors"
+                            title="Remove from featured">
+                        <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    </button>
+                    {% else %}
+                    <button hx-post="{% url 'gallery:toggle-featured' photo.pk %}"
+                            hx-swap="outerHTML"
+                            class="text-gray-300 hover:text-yellow-400 transition-colors"
+                            title="Add to featured">
+                        <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    </button>
+                    {% endif %}
+                    <span class="text-gray-500">Featured</span>
+                </div>
+                <span class="text-gray-300">|</span>
+                <span class="text-gray-500">Photo #{{ photo.pk }}</span>
+                <span class="text-gray-300">|</span>
+                <span class="text-gray-500 text-xs truncate max-w-[200px]" title="{{ photo.filename }}">{{ photo.filename }}</span>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Sidebar (2/5) -->
+        <div class="lg:col-span-2 space-y-6">
+            <!-- Purchase Card -->
+            <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                <div class="p-6 space-y-4">
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-900">{{ photo.session.location_name }}</h2>
+                        <p class="text-gray-400 text-sm mt-1">{{ photo.session.session_date|date:"d F Y" }}</p>
+                    </div>
+
+                    <div class="flex items-center gap-3 text-sm text-gray-500">
+                        <span class="flex items-center gap-1">🚁 {{ photo.session.equipment|default:"DJI Mini 3 Pro" }}</span>
+                    </div>
+
+                    <hr class="border-gray-100">
+
+                    <div>
+                        <h3 class="text-sm font-semibold text-gray-900 uppercase tracking-wider">Print Options</h3>
+                    </div>
+
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center p-3 rounded-lg border border-gray-100 hover:border-gray-200 transition-colors">
+                            <div>
+                                <p class="font-medium text-gray-900 text-sm">A4 Matte Print</p>
+                                <p class="text-xs text-gray-400">21 × 30cm</p>
+                            </div>
+                            <span class="font-bold text-gray-900">€25</span>
+                        </div>
+
+                        <div class="flex justify-between items-center p-3 rounded-lg border border-gray-100 hover:border-gray-200 transition-colors">
+                            <div>
+                                <p class="font-medium text-gray-900 text-sm">A3 Matte Print</p>
+                                <p class="text-xs text-gray-400">30 × 42cm</p>
+                            </div>
+                            <span class="font-bold text-gray-900">€40</span>
+                        </div>
+
+                        <div class="flex justify-between items-center p-3 rounded-lg border border-indigo-100 bg-indigo-50/50 hover:border-indigo-200 transition-colors">
+                            <div>
+                                <p class="font-medium text-gray-900 text-sm">A3 Framed Print</p>
+                                <p class="text-xs text-gray-400">Black wood frame, ready to hang</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="font-bold text-gray-900">€75</span>
+                                <p class="text-[10px] text-indigo-600 font-medium">POPULAR</p>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-between items-center p-3 rounded-lg border border-gray-100 hover:border-gray-200 transition-colors">
+                            <div>
+                                <p class="font-medium text-gray-900 text-sm">50×70cm Canvas</p>
+                                <p class="text-xs text-gray-400">Gallery wrapped, 3.5cm depth</p>
+                            </div>
+                            <span class="font-bold text-gray-900">€95</span>
+                        </div>
+
+                        <div class="flex justify-between items-center p-3 rounded-lg border border-gray-100 hover:border-gray-200 transition-colors">
+                            <div>
+                                <p class="font-medium text-gray-900 text-sm">Digital Download</p>
+                                <p class="text-xs text-gray-400">Full resolution, commercial use</p>
+                            </div>
+                            <span class="font-bold text-gray-900">€10</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-6 bg-gray-50 border-t border-gray-100 space-y-3">
+                    <a href="mailto:shanewhelan89@gmail.com?subject=Order%20-%20{{ photo.session.location_name|urlencode }}%20(Photo%20%23{{ photo.pk }})&body=Hi%20Shane%2C%0A%0AI'd%20like%20to%20order%3A%0A%0APhoto%3A%20%23{{ photo.pk }}%20-%20{{ photo.session.location_name|urlencode }}%0ASize%3A%20%5Bplease%20choose%5D%0AQuantity%3A%201%0A%0AShipping%20address%3A%0A%0AThanks!"
+                       class="block w-full text-center py-3 px-4 bg-gray-900 text-white rounded-lg font-semibold hover:bg-gray-800 active:bg-gray-700 transition-colors">
+                        Order This Print
+                    </a>
+                    <p class="text-xs text-gray-400 text-center">
+                        Free delivery within Kerry · Ireland-wide €5 · Custom sizes available
+                    </p>
+                </div>
+            </div>
+
+            <!-- About -->
+            <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                <h3 class="text-sm font-semibold text-gray-900 uppercase tracking-wider mb-4">Session Details</h3>
+                <dl class="space-y-3 text-sm">
+                    <div class="flex justify-between">
+                        <dt class="text-gray-400">Location</dt>
+                        <dd class="text-gray-900 font-medium text-right">{{ photo.session.location_name }}</dd>
+                    </div>
+                    <div class="flex justify-between">
+                        <dt class="text-gray-400">Date</dt>
+                        <dd class="text-gray-900">{{ photo.session.session_date|date:"d F Y" }}</dd>
+                    </div>
+                    <div class="flex justify-between">
+                        <dt class="text-gray-400">Equipment</dt>
+                        <dd class="text-gray-900">{{ photo.session.equipment|default:"DJI Mini 3 Pro" }}</dd>
+                    </div>
+                    <div class="flex justify-between">
+                        <dt class="text-gray-400">Photos in session</dt>
+                        <dd class="text-gray-900">{{ photo.session.photo_count }}</dd>
+                    </div>
+                </dl>
+                <a href="{% url 'gallery:photo-list' %}?session={{ photo.session.slug }}"
+                   class="mt-4 block text-sm text-center text-indigo-600 hover:text-indigo-500 font-medium transition-colors">
+                    View all from {{ photo.session.location_name }} →
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Related Photos -->
+    {% if related_photos %}
+    <div class="mt-12 border-t border-gray-100 pt-8">
+        <h2 class="text-xl font-bold text-gray-900 mb-4">More from this session</h2>
+        <div class="grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-8 gap-2">
+            {% for related in related_photos %}
+            {% photo_url related 'thumb' as rel_url %}
+            <a href="{% url 'gallery:photo-detail' related.pk %}" class="group">
+                <div class="aspect-square bg-gray-100 rounded-lg overflow-hidden">
+                    {% if rel_url %}
+                        <img src="{{ rel_url }}"
+                             alt="{{ related.session.location_name }}"
+                             class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
+                             loading="lazy" />
+                    {% else %}
+                        <div class="w-full h-full flex items-center justify-center text-gray-200 bg-gradient-to-br from-gray-50 to-gray-200">
+                            <span class="text-lg">🚁</span>
+                        </div>
+                    {% endif %}
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,62 @@
+[
+  {
+    "model": "shop.product",
+    "pk": 1,
+    "fields": {
+      "product_type": "print",
+      "title": "Photo Print",
+      "description": "High-quality giclée print on your choice of premium paper. Perfect for framing yourself or displaying unframed.",
+      "base_price": "35.00",
+      "is_active": true,
+      "sort_order": 1,
+      "available_sizes": [1, 2, 3, 4, 5, 6, 7],
+      "available_materials": [1, 2, 3, 4],
+      "available_frames": []
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 2,
+    "fields": {
+      "product_type": "framed",
+      "title": "Framed Print",
+      "description": "Museum-quality print professionally mounted and framed. Ready to hang with all hardware included.",
+      "base_price": "75.00",
+      "is_active": true,
+      "sort_order": 2,
+      "available_sizes": [1, 2, 3, 4, 5],
+      "available_materials": [1, 2, 4],
+      "available_frames": [1, 2, 3, 4, 5]
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 3,
+    "fields": {
+      "product_type": "canvas",
+      "title": "Canvas Print",
+      "description": "Gallery-wrapped canvas on solid wood stretcher bars. Arrives ready to hang with a clean, modern look.",
+      "base_price": "85.00",
+      "is_active": true,
+      "sort_order": 3,
+      "available_sizes": [2, 3, 4, 5, 7],
+      "available_materials": [],
+      "available_frames": []
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 4,
+    "fields": {
+      "product_type": "digital",
+      "title": "Digital Download",
+      "description": "High-resolution digital file for personal use. Delivered instantly via email. Available in multiple formats.",
+      "base_price": "25.00",
+      "is_active": true,
+      "sort_order": 4,
+      "available_sizes": [],
+      "available_materials": [],
+      "available_frames": []
+    }
+  }
+]

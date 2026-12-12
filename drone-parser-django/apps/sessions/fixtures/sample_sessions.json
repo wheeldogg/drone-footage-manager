@@ -1,0 +1,107 @@
+[
+  {
+    "model": "sessions.photosession",
+    "pk": 1,
+    "fields": {
+      "title": "Cliffs of Moher Sunrise",
+      "slug": "cliffs-of-moher-sunrise",
+      "session_date": "2024-06-15",
+      "session_type": "drone",
+      "raw_photos_path": "/Dropbox/DroneFootage/RAW/2024-06-15-cliffs-of-moher",
+      "raw_videos_path": "/Dropbox/DroneFootage/RAW/2024-06-15-cliffs-of-moher/video",
+      "processed_photos_path": "/Dropbox/DroneFootage/Processed/2024-06-15-cliffs-of-moher",
+      "location_name": "Cliffs of Moher, Co. Clare",
+      "notes": "Beautiful golden hour shoot with calm winds. Captured the sunrise over the Atlantic.",
+      "weather": "Clear, light breeze, 12°C",
+      "equipment": "DJI Mini 4 Pro",
+      "photo_count": 47,
+      "video_count": 3,
+      "is_published": true,
+      "is_featured": true
+    }
+  },
+  {
+    "model": "sessions.photosession",
+    "pk": 2,
+    "fields": {
+      "title": "Dublin City Sunset",
+      "slug": "dublin-city-sunset",
+      "session_date": "2024-07-20",
+      "session_type": "drone",
+      "raw_photos_path": "/Dropbox/DroneFootage/RAW/2024-07-20-dublin-sunset",
+      "raw_videos_path": "",
+      "processed_photos_path": "/Dropbox/DroneFootage/Processed/2024-07-20-dublin-sunset",
+      "location_name": "Dublin, Ireland",
+      "notes": "Evening shoot over the Liffey and city center. Great reflections on the water.",
+      "weather": "Partly cloudy, 18°C",
+      "equipment": "DJI Mini 4 Pro",
+      "photo_count": 32,
+      "video_count": 0,
+      "is_published": true,
+      "is_featured": false
+    }
+  },
+  {
+    "model": "sessions.photosession",
+    "pk": 3,
+    "fields": {
+      "title": "Ring of Kerry Aerials",
+      "slug": "ring-of-kerry-aerials",
+      "session_date": "2024-08-10",
+      "session_type": "drone",
+      "raw_photos_path": "/Dropbox/DroneFootage/RAW/2024-08-10-ring-of-kerry",
+      "raw_videos_path": "/Dropbox/DroneFootage/RAW/2024-08-10-ring-of-kerry/video",
+      "processed_photos_path": "/Dropbox/DroneFootage/Processed/2024-08-10-ring-of-kerry",
+      "location_name": "Ring of Kerry, Co. Kerry",
+      "notes": "Multi-location shoot along the Ring of Kerry. Mountains, lakes, and coastline.",
+      "weather": "Variable clouds, occasional sun, 15°C",
+      "equipment": "DJI Mini 4 Pro",
+      "photo_count": 89,
+      "video_count": 5,
+      "is_published": true,
+      "is_featured": true
+    }
+  },
+  {
+    "model": "sessions.photosession",
+    "pk": 4,
+    "fields": {
+      "title": "Giant's Causeway",
+      "slug": "giants-causeway",
+      "session_date": "2024-09-05",
+      "session_type": "drone",
+      "raw_photos_path": "/Dropbox/DroneFootage/RAW/2024-09-05-giants-causeway",
+      "raw_videos_path": "",
+      "processed_photos_path": "",
+      "location_name": "Giant's Causeway, Co. Antrim",
+      "notes": "Dramatic coastline and hexagonal basalt columns from above.",
+      "weather": "Overcast, windy, 13°C",
+      "equipment": "DJI Mini 4 Pro",
+      "photo_count": 28,
+      "video_count": 0,
+      "is_published": false,
+      "is_featured": false
+    }
+  },
+  {
+    "model": "sessions.photosession",
+    "pk": 5,
+    "fields": {
+      "title": "Galway Bay Autumn",
+      "slug": "galway-bay-autumn",
+      "session_date": "2024-10-12",
+      "session_type": "drone",
+      "raw_photos_path": "/Dropbox/DroneFootage/RAW/2024-10-12-galway-bay",
+      "raw_videos_path": "/Dropbox/DroneFootage/RAW/2024-10-12-galway-bay/video",
+      "processed_photos_path": "/Dropbox/DroneFootage/Processed/2024-10-12-galway-bay",
+      "location_name": "Galway Bay, Co. Galway",
+      "notes": "Autumn colors along the coastline. Soft morning light.",
+      "weather": "Clear, calm, 10°C",
+      "equipment": "DJI Mini 4 Pro",
+      "photo_count": 56,
+      "video_count": 2,
+      "is_published": true,
+      "is_featured": false
+    }
+  }
+]

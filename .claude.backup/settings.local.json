@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "Bash(ls:*)",
+      "Bash(system_profiler:*)",
+      "Bash(git remote:*)",
+      "Bash(find:*)",
+      "Bash(for:*)",
+      "Bash(do sips -g pixelWidth -g pixelHeight \"$f\")",
+      "Bash(done)",
+      "WebFetch(domain:help.instagram.com)",
+      "WebFetch(domain:buffer.com)",
+      "WebFetch(domain:www.adobe.com)",
+      "WebFetch(domain:blog.hootsuite.com)",
+      "Bash(tree:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

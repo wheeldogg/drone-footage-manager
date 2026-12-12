@@ -1,0 +1,165 @@
+# Docker Compose for Drone Parser Django
+# Usage:
+#   Development: docker-compose up
+#   Production:  docker-compose -f docker-compose.yml -f docker-compose.prod.yml up
+
+version: "3.9"
+
+services:
+  # ==========================================================================
+  # Web Application
+  # ==========================================================================
+  web:
+    build:
+      context: .
+      target: development
+    container_name: drone-parser-web
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+      - static_volume:/app/staticfiles
+      - media_volume:/app/media
+    environment:
+      - DEBUG=True
+      - SECRET_KEY=dev-secret-key-change-in-production
+      - DATABASE_URL=postgres://postgres:postgres@db:5432/drone_cms
+      - REDIS_URL=redis://redis:6379/0
+      - ALLOWED_HOSTS=localhost,127.0.0.1
+      - CORS_ALLOWED_ORIGINS=http://localhost:8080,http://localhost:5173
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    networks:
+      - drone-network
+    restart: unless-stopped
+
+  # ==========================================================================
+  # PostgreSQL Database
+  # ==========================================================================
+  db:
+    image: postgres:16-alpine
+    container_name: drone-parser-db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_DB=drone_cms
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - drone-network
+    restart: unless-stopped
+
+  # ==========================================================================
+  # Redis (Cache & Celery Broker)
+  # ==========================================================================
+  redis:
+    image: redis:7-alpine
+    container_name: drone-parser-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - drone-network
+    restart: unless-stopped
+
+  # ==========================================================================
+  # Celery Worker
+  # ==========================================================================
+  celery:
+    build:
+      context: .
+      target: development
+    container_name: drone-parser-celery
+    command: celery -A config worker -l INFO
+    volumes:
+      - .:/app
+      - media_volume:/app/media
+    environment:
+      - DEBUG=True
+      - SECRET_KEY=dev-secret-key-change-in-production
+      - DATABASE_URL=postgres://postgres:postgres@db:5432/drone_cms
+      - REDIS_URL=redis://redis:6379/0
+    depends_on:
+      - db
+      - redis
+    networks:
+      - drone-network
+    restart: unless-stopped
+
+  # ==========================================================================
+  # Celery Beat Scheduler
+  # ==========================================================================
+  celery-beat:
+    build:
+      context: .
+      target: development
+    container_name: drone-parser-celery-beat
+    command: celery -A config beat -l INFO
+    volumes:
+      - .:/app
+    environment:
+      - DEBUG=True
+      - SECRET_KEY=dev-secret-key-change-in-production
+      - DATABASE_URL=postgres://postgres:postgres@db:5432/drone_cms
+      - REDIS_URL=redis://redis:6379/0
+    depends_on:
+      - db
+      - redis
+    networks:
+      - drone-network
+    restart: unless-stopped
+
+  # ==========================================================================
+  # Celery Flower Monitoring (Optional)
+  # ==========================================================================
+  flower:
+    build:
+      context: .
+      target: development
+    container_name: drone-parser-flower
+    command: celery -A config flower --port=5555
+    ports:
+      - "5555:5555"
+    environment:
+      - DEBUG=True
+      - SECRET_KEY=dev-secret-key-change-in-production
+      - DATABASE_URL=postgres://postgres:postgres@db:5432/drone_cms
+      - REDIS_URL=redis://redis:6379/0
+    depends_on:
+      - redis
+    networks:
+      - drone-network
+    profiles:
+      - monitoring
+
+# =============================================================================
+# Networks
+# =============================================================================
+networks:
+  drone-network:
+    driver: bridge
+
+# =============================================================================
+# Volumes
+# =============================================================================
+volumes:
+  postgres_data:
+  redis_data:
+  static_volume:
+  media_volume:

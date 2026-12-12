@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kerry Drone Photography | Aerial film &amp; licensing</title>
+<meta name="description" content="Aerial photography and video across County Kerry — property, tourism, inspections and land — plus licensing from a growing Kerry footage library.">
+<link rel="canonical" href="https://example.com/index.html" data-setup="site URL">
+<meta name="theme-color" content="#0a1119">
+<meta name="robots" content="index, follow">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kerry Drone Photography">
+<meta property="og:locale" content="en_IE">
+<meta property="og:title" content="Kerry Drone Photography | Aerial film &amp; licensing">
+<meta property="og:description" content="Aerial photography and video across County Kerry — property, tourism, inspections and land — plus licensing from a growing Kerry footage library.">
+<meta property="og:url" content="https://example.com/index.html">
+<meta property="og:image" content="https://example.com/images/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aerial view of a sand spit reaching into a tidal bay on the Kerry coast">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kerry Drone Photography | Aerial film &amp; licensing">
+<meta name="twitter:description" content="Aerial photography and video across County Kerry — property, tourism, inspections and land — plus licensing from a growing Kerry footage library.">
+<meta name="twitter:image" content="https://example.com/images/og-cover.jpg">
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="images/kerry-coast-spit-wide-480.jpg">
+<link rel="manifest" href="site.webmanifest">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Inter:wght@400..700&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://example.com/#business","name":"Kerry Drone Photography","description":"Aerial photography and video across County Kerry — property, tourism, inspections and land — plus licensing from a growing Kerry footage library.","url":"https://example.com/","image":"https://example.com/images/og-cover.jpg","email":"hello@example.com","telephone":"+353 (0)00 000 0000","priceRange":"€€","address":{"@type":"PostalAddress","addressLocality":"Killorglin","addressRegion":"Co. Kerry","addressCountry":"IE"},"areaServed":[{"@type":"AdministrativeArea","name":"County Kerry"},{"@type":"AdministrativeArea","name":"Killarney"},{"@type":"AdministrativeArea","name":"Tralee"},{"@type":"AdministrativeArea","name":"Dingle Peninsula"},{"@type":"AdministrativeArea","name":"Ring of Kerry"},{"@type":"AdministrativeArea","name":"Kenmare"},{"@type":"AdministrativeArea","name":"Listowel"},{"@type":"AdministrativeArea","name":"Killorglin"}],"knowsAbout":["Aerial photography","Drone videography","Real estate photography","Roof inspection","Stock footage licensing"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Aerial services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Property & holiday let photography"},"priceCurrency":"EUR","price":"150"},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Tourism & hospitality content"},"priceCurrency":"EUR","price":"200"},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Roof & site inspection"},"priceCurrency":"EUR","price":"120"},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Event coverage"},"priceCurrency":"EUR","price":"250"}]}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What happens if the weather turns?","acceptedAnswer":{"@type":"Answer","text":"Kerry weather decides the schedule, not the calendar. Every booking carries a free reschedule: if the wind, rain or cloud base won't give you a usable shot, we move the date at no cost. Most shoots get a provisional slot plus a backup day in the same week."}},{"@type":"Question","name":"How soon do I get the files?","acceptedAnswer":{"@type":"Answer","text":"An edited gallery lands within 48 hours of the shoot for standard bookings. Rush turnarounds are possible where the schedule allows — say so in your enquiry and it will be quoted up front."}},{"@type":"Question","name":"Where can you legally fly?","acceptedAnswer":{"@type":"Answer","text":"Flights are planned to the EU drone rules as they apply in Ireland, administered by the IAA. That covers operator registration, keeping clear of uninvolved people, and staying out of controlled airspace or restricted zones without the right authorisation. If your site needs specific permission — a town centre, a working site, an event with crowds — that gets checked before the date is confirmed, and it is flagged in your quote."}},{"@type":"Question","name":"Who owns the footage?","acceptedAnswer":{"@type":"Answer","text":"You get a written licence to use the delivered material for the purpose agreed in the quote, and the copyright stays with the photographer. That is the standard arrangement and it keeps your costs down. If you need broader rights, exclusivity or a full buyout, those are priced separately on the licensing page."}},{"@type":"Question","name":"Do you cover my part of Kerry?","acceptedAnswer":{"@type":"Answer","text":"Yes — the whole county, from the Dingle Peninsula and the Ring of Kerry through Killarney, Tralee, Listowel and the coast. Travel inside Kerry is included in the quoted price. Work outside the county is welcome; travel is added at cost."}},{"@type":"Question","name":"Can I use the photos for my own advertising?","acceptedAnswer":{"@type":"Answer","text":"That depends on the licence you buy, and it is spelled out in plain English before you pay. A standard business licence covers your own website, social channels and print. Paid advertising, resale and broadcast use are separate tiers — see the licensing page."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="index.html">
+      <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+        <circle cx="20" cy="20" r="19" fill="none" stroke="#2c6d76" stroke-width="1.5"/>
+        <path d="M8 24c4-1 6-3 8-6s4-6 8-7" fill="none" stroke="#e2952c" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="20" cy="20" r="3.2" fill="#e2952c"/>
+        <path d="M11 11h5M24 29h5M11 29h5M24 11h5" stroke="#f2f6f8" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span class="brand__text">
+        <span class="brand__name">Kerry Drone</span>
+        <span class="brand__tag">Aerial film &amp; stills</span>
+      </span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+      <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="nav-toggle__label">Menu</span>
+    </button>
+    <nav class="nav" id="primary-nav" aria-label="Main">
+        <a class="nav__link" href="index.html" aria-current="page">Home</a>
+        <a class="nav__link" href="services.html">Services</a>
+        <a class="nav__link" href="licensing.html">Licensing</a>
+        <a class="nav__link" href="portfolio.html">Portfolio</a>
+        <a class="btn btn--sun" href="index.html#enquire">Get a quote</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="hero">
+  <div class="hero__media">
+    <picture>
+      <source type="image/webp" sizes="100vw"
+              srcset="images/kerry-coast-spit-wide-800.webp 800w, images/kerry-coast-spit-wide-1200.webp 1200w, images/kerry-coast-spit-wide-1600.webp 1600w">
+      <img src="images/kerry-coast-spit-wide-1600.jpg" sizes="100vw"
+           srcset="images/kerry-coast-spit-wide-800.jpg 800w, images/kerry-coast-spit-wide-1200.jpg 1200w, images/kerry-coast-spit-wide-1600.jpg 1600w"
+           width="1600" height="900" fetchpriority="high" decoding="async"
+           alt="Aerial view of a curving sand spit and dune ridge reaching into a tidal bay on the Kerry coast, with a mountain range on the far shore">
+    </picture>
+  </div>
+  <div class="hero__scrim"></div>
+  <div class="container hero__inner">
+    <p class="eyebrow">Killorglin · County Kerry</p>
+    <h1 class="h-xl">Kerry from the air, <em>shot properly</em>.</h1>
+    <p class="hero__lede">Aerial film and stills for the businesses that need to show a place, not just
+      describe it — and a growing Kerry footage library you can licence today.</p>
+    <div class="hero__actions">
+      <a class="btn btn--sun btn--lg" href="#enquire">Get a quote</a>
+      <a class="btn btn--on-dark btn--lg" href="portfolio.html">See the work</a>
+    </div>
+    <div class="hero__meta">
+      <span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2a7 7 0 0 0-7 7c0 5.3 7 13 7 13s7-7.7 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 14.5 9 2.5 2.5 0 0 1 12 11.5Z"/></svg> All of County Kerry</span>
+      <span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8Zm1-13h-2v6l5 3 1-1.7-4-2.3Z"/></svg> Edited gallery in 48 hours</span>
+      <span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h3l1.6-2h6.8L17 5h3a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm8 3.5A5.5 5.5 0 1 0 17.5 14 5.5 5.5 0 0 0 12 8.5Zm0 2A3.5 3.5 0 1 1 8.5 14 3.5 3.5 0 0 1 12 10.5Z"/></svg> 48 MP stills &amp; 4K video</span>
+      <span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2 4 5v6.1c0 5 3.4 9.7 8 10.9 4.6-1.2 8-5.9 8-10.9V5Zm-1 13-4-4 1.4-1.4L11 12.2l4.6-4.6L17 9Z"/></svg> Free reschedule on weather</span>
+    </div>
+  </div>
+</section>
+
+<section class="trust-strip">
+  <div class="container">
+    <div class="trust-strip__grid">
+      <div class="stat"><div class="stat__value">48 MP</div><p class="stat__label">Native stills at 8064 &times; 4536 — crops and prints hold up</p></div>
+      <div class="stat"><div class="stat__value">4K</div><p class="stat__label">Video from a DJI Mini 3 Pro, graded and cut to length</p></div>
+      <div class="stat"><div class="stat__value">168</div><p class="stat__label">Frames catalogued across 8 Kerry shoots, and growing</p></div>
+      <div class="stat"><div class="stat__value">48 hrs</div><p class="stat__label">Typical turnaround from shoot day to edited gallery</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">What I do</p>
+      <h2 class="h-lg">Four jobs an aerial camera does better than anything else</h2>
+      <p class="lede">Every booking is quoted as a fixed price before the drone leaves the case — no day
+        rates that quietly expand, no surprise editing charges.</p>
+    </div>
+    <div class="grid grid--4">
+      <article class="card card--hover reveal">
+        <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2 2 10h3v11h6v-6h2v6h6V10h3Z"/></svg></div>
+        <h3 class="h-sm">Property &amp; holiday lets</h3>
+        <p>Show the site, the setting and the approach in one frame — the things a floor plan can't carry. Built for estate agents, self-catering owners and short-let hosts.</p>
+        <div class="card__foot">
+          <span class="price">From &euro;150<small>1-hour shoot · 20 edited stills</small></span>
+          <a class="link-arrow" href="services.html">Details</a>
+        </div>
+      </article>
+      <article class="card card--hover reveal">
+        <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 3h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm0 2v2h3V5Zm13 0v2h3V5ZM4 9v2h3V9Zm13 0v2h3V9ZM4 13v2h3v-2Zm13 0v2h3v-2ZM4 17v2h3v-2Zm13 0v2h3v-2ZM9 5v14h6V5Z"/></svg></div>
+        <h3 class="h-sm">Tourism &amp; hospitality</h3>
+        <p>Hotels, golf links, activity centres and visitor attractions. Stills plus a short cut sized for social, your website hero and the OTA listings.</p>
+        <div class="card__foot">
+          <span class="price">From &euro;200<small>Stills + edited promo cut</small></span>
+          <a class="link-arrow" href="services.html">Details</a>
+        </div>
+      </article>
+      <article class="card card--hover reveal">
+        <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 1 11h3v10h7v-6h2v6h7V11h3Zm0 2.5 6 4.4V19h-3v-6H9v6H6v-9.1Z"/></svg></div>
+        <h3 class="h-sm">Roof &amp; site inspection</h3>
+        <p>Close-range imagery of roofs, chimneys, solar arrays and gutters without scaffolding or a ladder. Delivered as a dated, annotated set for insurers or trades.</p>
+        <div class="card__foot">
+          <span class="price">From &euro;120<small>Per inspection + image report</small></span>
+          <a class="link-arrow" href="services.html">Details</a>
+        </div>
+      </article>
+      <article class="card card--hover reveal">
+        <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 3C9 3 4 8 4 15c0 2 .6 3.6 1.5 4.8L4 21.4 5.4 22.8 7 21.2A8.4 8.4 0 0 0 11.5 22C18 22 21 16 21 8a26 26 0 0 0-1-5ZM11.5 20c-1.5 0-2.7-.4-3.6-1l8.8-8.8-1.4-1.4L6.5 17.6A5.6 5.6 0 0 1 6 15c0-5.6 3.8-9.7 12.6-10 .2 1.2.4 2.5.4 3 0 7-2.6 12-7.5 12Z"/></svg></div>
+        <h3 class="h-sm">Land, farm &amp; construction</h3>
+        <p>Boundary and drainage documentation, progress records on a build, or a seasonal record of a holding. Repeat visits keep the same flight lines so the frames compare.</p>
+        <div class="card__foot">
+          <span class="price">From &euro;150<small>Per visit · repeat rates available</small></span>
+          <a class="link-arrow" href="services.html">Details</a>
+        </div>
+      </article>
+    </div>
+    <p class="mt-4"><a class="link-arrow" href="services.html">Full service list, packages and pricing</a></p>
+  </div>
+</section>
+
+<section class="section section--paper" id="portfolio">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Portfolio</p>
+      <h2 class="h-lg">Real frames, real Kerry, real weather</h2>
+      <p class="lede">Every image on this site was taken here in Kerry on my own shoots — the coast in
+        February light, the Gap of Dunloe under November cloud. Nothing is stock.</p>
+    </div>
+    <div class="gallery gallery--feature">
+          <button type="button" class="shot" data-shot
+                  data-full="images/kerry-coast-spit-wide-1600.jpg"
+                  data-title="Sand spit at low water" data-meta="Kerry coast · Feb 2026" data-tags="coast landscape">
+            <picture>
+              <source type="image/webp" sizes="(min-width: 55rem) 33vw, 100vw"
+                      srcset="images/kerry-coast-spit-wide-480.webp 480w, images/kerry-coast-spit-wide-800.webp 800w, images/kerry-coast-spit-wide-1200.webp 1200w, images/kerry-coast-spit-wide-1600.webp 1600w">
+              <img src="images/kerry-coast-spit-wide-800.jpg" sizes="(min-width: 55rem) 33vw, 100vw"
+                   srcset="images/kerry-coast-spit-wide-480.jpg 480w, images/kerry-coast-spit-wide-800.jpg 800w, images/kerry-coast-spit-wide-1200.jpg 1200w, images/kerry-coast-spit-wide-1600.jpg 1600w"
+                   width="1600" height="900" loading="lazy" decoding="async"
+                   alt="Aerial view of a curving sand spit and dune ridge reaching into a tidal bay, with a mountain range on the far shore">
+            </picture>
+            <span class="shot__cap">
+              <span>
+                <span class="shot__title">Sand spit at low water</span>
+                <span class="shot__meta">Kerry coast · Feb 2026</span>
+              </span>
+              <span class="shot__zoom"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 2a8 8 0 1 1-8 8 8 8 0 0 1 8-8Zm0 2a6 6 0 1 0 6 6 6 6 0 0 0-6-6Zm9.7 15.3-4-4 1.4-1.4 4 4ZM9 6h2v3h3v2h-3v3H9v-3H6V9h3Z"/></svg></span>
+            </span>
+          </button>
+          <button type="button" class="shot" data-shot
+                  data-full="images/gap-of-dunloe-valley-1600.jpg"
+                  data-title="Gap of Dunloe" data-meta="Killarney · Nov 2025" data-tags="landscape tourism">
+            <picture>
+              <source type="image/webp" sizes="(min-width: 55rem) 33vw, 100vw"
+                      srcset="images/gap-of-dunloe-valley-480.webp 480w, images/gap-of-dunloe-valley-800.webp 800w, images/gap-of-dunloe-valley-1200.webp 1200w, images/gap-of-dunloe-valley-1600.webp 1600w">
+              <img src="images/gap-of-dunloe-valley-800.jpg" sizes="(min-width: 55rem) 33vw, 100vw"
+                   srcset="images/gap-of-dunloe-valley-480.jpg 480w, images/gap-of-dunloe-valley-800.jpg 800w, images/gap-of-dunloe-valley-1200.jpg 1200w, images/gap-of-dunloe-valley-1600.jpg 1600w"
+                   width="1600" height="900" loading="lazy" decoding="async"
+                   alt="Aerial view down a glacial valley with a still lake between steep bracken-covered mountainsides">
+            </picture>
+            <span class="shot__cap">
+              <span>
+                <span class="shot__title">Gap of Dunloe</span>
+                <span class="shot__meta">Killarney · Nov 2025</span>
+              </span>
+              <span class="shot__zoom"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 2a8 8 0 1 1-8 8 8 8 0 0 1 8-8Zm0 2a6 6 0 1 0 6 6 6 6 0 0 0-6-6Zm9.7 15.3-4-4 1.4-1.4 4 4ZM9 6h2v3h3v2h-3v3H9v-3H6V9h3Z"/></svg></span>
+            </span>
+          </button>
+          <button type="button" class="shot" data-shot
+                  data-full="images/kerry-strand-golden-hour-1600.jpg"
+                  data-title="Winter sun on the strand" data-meta="Kerry coast · Feb 2026" data-tags="coast landscape">
+            <picture>
+              <source type="image/webp" sizes="(min-width: 55rem) 33vw, 100vw"
+                      srcset="images/kerry-strand-golden-hour-480.webp 480w, images/kerry-strand-golden-hour-800.webp 800w, images/kerry-strand-golden-hour-1200.webp 1200w, images/kerry-strand-golden-hour-1600.webp 1600w">
+              <img src="images/kerry-strand-golden-hour-800.jpg" sizes="(min-width: 55rem) 33vw, 100vw"
+                   srcset="images/kerry-strand-golden-hour-480.jpg 480w, images/kerry-strand-golden-hour-800.jpg 800w, images/kerry-strand-golden-hour-1200.jpg 1200w, images/kerry-strand-golden-hour-1600.jpg 1600w"
+                   width="1600" height="900" loading="lazy" decoding="async"
+                   alt="Low winter sun over breaking surf on a stony strand below a dark headland">
+            </picture>
+            <span class="shot__cap">
+              <span>
+                <span class="shot__title">Winter sun on the strand</span>
+                <span class="shot__meta">Kerry coast · Feb 2026</span>
+              </span>
+              <span class="shot__zoom"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 2a8 8 0 1 1-8 8 8 8 0 0 1 8-8Zm0 2a6 6 0 1 0 6 6 6 6 0 0 0-6-6Zm9.7 15.3-4-4 1.4-1.4 4 4ZM9 6h2v3h3v2h-3v3H9v-3H6V9h3Z"/></svg></span>
+            </span>
+          </button>
+          <button type="button" class="shot" data-shot
+                  data-full="images/kerry-rural-homes-1600.jpg"
+                  data-title="Rural homes from the air" data-meta="Kerry · Feb 2026" data-tags="property">
+            <picture>
+              <source type="image/webp" sizes="(min-width: 55rem) 33vw, 100vw"
+                      srcset="images/kerry-rural-homes-480.webp 480w, images/kerry-rural-homes-800.webp 800w, images/kerry-rural-homes-1200.webp 1200w, images/kerry-rural-homes-1600.webp 1600w">
+              <img src="images/kerry-rural-homes-800.jpg" sizes="(min-width: 55rem) 33vw, 100vw"
+                   srcset="images/kerry-rural-homes-480.jpg 480w, images/kerry-rural-homes-800.jpg 800w, images/kerry-rural-homes-1200.jpg 1200w, images/kerry-rural-homes-1600.jpg 1600w"
+                   width="1600" height="900" loading="lazy" decoding="async"
+                   alt="Aerial view of white rural houses, sheds and green field boundaries with hills behind">
+            </picture>
+            <span class="shot__cap">
+              <span>
+                <span class="shot__title">Rural homes from the air</span>
+                <span class="shot__meta">Kerry · Feb 2026</span>
+              </span>
+              <span class="shot__zoom"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 2a8 8 0 1 1-8 8 8 8 0 0 1 8-8Zm0 2a6 6 0 1 0 6 6 6 6 0 0 0-6-6Zm9.7 15.3-4-4 1.4-1.4 4 4ZM9 6h2v3h3v2h-3v3H9v-3H6V9h3Z"/></svg></span>
+            </span>
+          </button>
+          <button type="button" class="shot" data-shot
+                  data-full="images/kerry-coast-spit-tide-1600.jpg"
+                  data-title="Tidal channels" data-meta="Kerry coast · Feb 2026" data-tags="coast landscape">
+            <picture>
+              <source type="image/webp" sizes="(min-width: 55rem) 33vw, 100vw"
+                      srcset="images/kerry-coast-spit-tide-480.webp 480w, images/kerry-coast-spit-tide-800.webp 800w, images/kerry-coast-spit-tide-1200.webp 1200w, images/kerry-coast-spit-tide-1600.webp 1600w">
+              <img src="images/kerry-coast-spit-tide-800.jpg" sizes="(min-width: 55rem) 33vw, 100vw"
+                   srcset="images/kerry-coast-spit-tide-480.jpg 480w, images/kerry-coast-spit-tide-800.jpg 800w, images/kerry-coast-spit-tide-1200.jpg 1200w, images/kerry-coast-spit-tide-1600.jpg 1600w"
+                   width="1600" height="900" loading="lazy" decoding="async"
+                   alt="Aerial view along a dune-covered sand spit with tidal channels and sandbanks exposed at low tide">
+            </picture>
+            <span class="shot__cap">
+              <span>
+                <span class="shot__title">Tidal channels</span>
+                <span class="shot__meta">Kerry coast · Feb 2026</span>
+              </span>
+              <span class="shot__zoom"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 2a8 8 0 1 1-8 8 8 8 0 0 1 8-8Zm0 2a6 6 0 1 0 6 6 6 6 0 0 0-6-6Zm9.7 15.3-4-4 1.4-1.4 4 4ZM9 6h2v3h3v2h-3v3H9v-3H6V9h3Z"/></svg></span>
+            </span>
+          </button>
+    </div>
+    <p class="mt-4"><a class="link-arrow" href="portfolio.html">See the full portfolio</a></p>
+  </div>
+</section>
+
+<section class="section section--ink" id="licensing">
+  <div class="container">
+    <div class="split split--reverse">
+      <div class="split__media">
+        <picture>
+          <source type="image/webp" sizes="(min-width: 55rem) 45vw, 100vw"
+                  srcset="images/kerry-bay-sunset-800.webp 800w, images/kerry-bay-sunset-1200.webp 1200w">
+          <img src="images/kerry-bay-sunset-800.jpg" sizes="(min-width: 55rem) 45vw, 100vw"
+               srcset="images/kerry-bay-sunset-800.jpg 800w, images/kerry-bay-sunset-1200.jpg 1200w"
+               width="1200" height="675" loading="lazy" decoding="async"
+               alt="Sun setting behind a headland, casting a gold path across a calm Kerry bay">
+        </picture>
+      </div>
+      <div>
+        <p class="eyebrow">Licensing</p>
+        <h2 class="h-lg">Don't need a shoot? Licence what's already in the can.</h2>
+        <p class="lede">The library grows every time I fly. If a frame of the Kerry coast, the Gap of
+          Dunloe or the mountains does the job, you can licence it today and skip the weather window entirely.</p>
+        <ul class="ticks mt-3">
+          <li>Plain-English licences — you'll know exactly what you're buying</li>
+          <li>Stills up to 48 MP, ready for print and large-format</li>
+          <li>Tiers from a single social post through to broadcast and buyout</li>
+          <li>Ongoing content packages for tourism and hospitality businesses</li>
+        </ul>
+        <p class="mt-4"><a class="btn btn--sun" href="licensing.html">See licence tiers &amp; rates</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="process">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <p class="eyebrow">How it works</p>
+      <h2 class="h-lg">Five steps, no mystery</h2>
+    </div>
+    <div class="grid grid--3">
+      <div class="steps">
+        <div class="step reveal">
+          <h3 class="h-sm">Tell me the job</h3>
+          <p>What you need to show and where. A rough address and a deadline is enough to start.</p>
+        </div>
+        <div class="step reveal">
+          <h3 class="h-sm">Fixed quote &amp; airspace check</h3>
+          <p>You get a price, a shot list and confirmation the site can legally be flown — before anything is booked.</p>
+        </div>
+      </div>
+      <div class="steps" style="counter-reset: step 2">
+        <div class="step reveal">
+          <h3 class="h-sm">Pick a window, not a day</h3>
+          <p>We hold a date and a backup in the same week. Kerry weather gets a vote; you don't pay for it.</p>
+        </div>
+        <div class="step reveal">
+          <h3 class="h-sm">Shoot day</h3>
+          <p>Usually 45&ndash;90 minutes on site. You can be there or not — a shot list means it works either way.</p>
+        </div>
+      </div>
+      <div class="steps" style="counter-reset: step 4">
+        <div class="step reveal">
+          <h3 class="h-sm">Edited files in 48 hours</h3>
+          <p>A private gallery of graded stills and any video cut, plus your written licence. Download and go.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--paper" id="trust">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Straight answers</p>
+      <h2 class="h-lg">What you're actually hiring</h2>
+      <p class="lede">Small operation, Kerry-based, no agency mark-up. Here's the honest shape of it.</p>
+    </div>
+    <div class="grid grid--3">
+      <article class="card">
+        <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2 4 5v6.1c0 5 3.4 9.7 8 10.9 4.6-1.2 8-5.9 8-10.9V5Zm-1 13-4-4 1.4-1.4L11 12.2l4.6-4.6L17 9Z"/></svg></div>
+        <h3 class="h-sm">Compliance &amp; insurance</h3>
+        <p>Flights follow the EU drone rules as applied in Ireland by the IAA. Registration and
+          insurance details go out with every quote, so you can file them before work starts.</p>
+        <ul class="ticks mt-3">
+          <li><span data-setup="IAA operator ID">IAA operator ID — add yours before launch</span></li>
+          <li><span data-setup="insurance details">Insurer &amp; cover limit — add yours before launch</span></li>
+        </ul>
+      </article>
+      <article class="card">
+        <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h3l1.6-2h6.8L17 5h3a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm8 3.5A5.5 5.5 0 1 0 17.5 14 5.5 5.5 0 0 0 12 8.5Zm0 2A3.5 3.5 0 1 1 8.5 14 3.5 3.5 0 0 1 12 10.5Z"/></svg></div>
+        <h3 class="h-sm">The kit, plainly</h3>
+        <p>A DJI Mini 3 Pro. Sub-250&nbsp;g, which keeps more of Kerry legally flyable, and it still
+          delivers 48&nbsp;MP stills and 4K video. It is not a cinema rig — if your job needs one, I'll
+          tell you rather than sell you.</p>
+      </article>
+      <article class="card">
+        <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm8 1.5V8h4.5ZM8 12h8v2H8Zm0 4h8v2H8Zm0-8h4v2H8Z"/></svg></div>
+        <h3 class="h-sm">Privacy on site</h3>
+        <p>Neighbouring homes and uninvolved people aren't the subject and don't end up in your
+          delivered set. Frames with identifiable faces are cut unless there's a reason and a consent
+          to keep them.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="container container--narrow">
+    <div class="section-head">
+      <p class="eyebrow">Questions</p>
+      <h2 class="h-lg">Before you enquire</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>What happens if the weather turns?</summary>
+        <div class="faq__body"><p>Kerry weather decides the schedule, not the calendar. Every booking carries a free reschedule: if the wind, rain or cloud base won't give you a usable shot, we move the date at no cost. Most shoots get a provisional slot plus a backup day in the same week.</p></div>
+      </details>
+      <details>
+        <summary>How soon do I get the files?</summary>
+        <div class="faq__body"><p>An edited gallery lands within 48 hours of the shoot for standard bookings. Rush turnarounds are possible where the schedule allows — say so in your enquiry and it will be quoted up front.</p></div>
+      </details>
+      <details>
+        <summary>Where can you legally fly?</summary>
+        <div class="faq__body"><p>Flights are planned to the EU drone rules as they apply in Ireland, administered by the IAA. That covers operator registration, keeping clear of uninvolved people, and staying out of controlled airspace or restricted zones without the right authorisation. If your site needs specific permission — a town centre, a working site, an event with crowds — that gets checked before the date is confirmed, and it is flagged in your quote.</p></div>
+      </details>
+      <details>
+        <summary>Who owns the footage?</summary>
+        <div class="faq__body"><p>You get a written licence to use the delivered material for the purpose agreed in the quote, and the copyright stays with the photographer. That is the standard arrangement and it keeps your costs down. If you need broader rights, exclusivity or a full buyout, those are priced separately on the licensing page.</p></div>
+      </details>
+      <details>
+        <summary>Do you cover my part of Kerry?</summary>
+        <div class="faq__body"><p>Yes — the whole county, from the Dingle Peninsula and the Ring of Kerry through Killarney, Tralee, Listowel and the coast. Travel inside Kerry is included in the quoted price. Work outside the county is welcome; travel is added at cost.</p></div>
+      </details>
+      <details>
+        <summary>Can I use the photos for my own advertising?</summary>
+        <div class="faq__body"><p>That depends on the licence you buy, and it is spelled out in plain English before you pay. A standard business licence covers your own website, social channels and print. Paid advertising, resale and broadcast use are separate tiers — see the licensing page.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section section--ink" id="enquire">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Get in touch</p>
+      <h2 class="h-lg">Tell me what you need to show</h2>
+      <p class="lede">Enquiries get a reply within one working day, with a fixed price and the dates that actually work.</p>
+    </div>
+    <div class="split split--wide-media">
+      <div class="form-card">
+        <form id="enquiry-form" action="REPLACE_WITH_FORM_ENDPOINT" method="post" novalidate>
+          <div class="field--row">
+            <div class="field">
+              <label for="name">Your name <span aria-hidden="true">*</span></label>
+              <input type="text" id="name" name="name" autocomplete="name" required>
+              <span class="field__error" aria-live="polite"></span>
+            </div>
+            <div class="field">
+              <label for="email">Email <span aria-hidden="true">*</span></label>
+              <input type="email" id="email" name="email" autocomplete="email" required>
+              <span class="field__error" aria-live="polite"></span>
+            </div>
+          </div>
+          <div class="field--row">
+            <div class="field">
+              <label for="phone">Phone <span class="hint">Optional — faster for scheduling</span></label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel">
+              <span class="field__error" aria-live="polite"></span>
+            </div>
+            <div class="field">
+              <label for="service">What do you need? <span aria-hidden="true">*</span></label>
+              <select id="service" name="service" required>
+                <option value="">Choose one&hellip;</option>
+                <option>Property or holiday let</option>
+                <option>Tourism &amp; hospitality content</option>
+                <option>Roof or site inspection</option>
+                <option>Land, farm or construction</option>
+                <option>Event coverage</option>
+                <option>Licence existing footage</option>
+                <option>Ongoing content package</option>
+                <option>Something else</option>
+              </select>
+              <span class="field__error" aria-live="polite"></span>
+            </div>
+          </div>
+          <div class="field--row">
+            <div class="field">
+              <label for="location">Location <span aria-hidden="true">*</span></label>
+              <input type="text" id="location" name="location" placeholder="Town or townland" required>
+              <span class="field__error" aria-live="polite"></span>
+            </div>
+            <div class="field">
+              <label for="preferred-date">Preferred date <span class="hint">Optional</span></label>
+              <input type="date" id="preferred-date" name="preferred_date">
+              <span class="field__error" aria-live="polite"></span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="message">Anything else worth knowing?</label>
+            <textarea id="message" name="message" placeholder="What the images are for, deadlines, site access, anything unusual&hellip;"></textarea>
+            <span class="field__error" aria-live="polite"></span>
+          </div>
+          <div class="field">
+            <label class="consent">
+              <input type="checkbox" id="consent" name="consent" value="yes" required>
+              <span>I'm happy for my details to be used to answer this enquiry. See the
+                <a href="privacy.html">privacy notice</a>. <span aria-hidden="true">*</span></span>
+            </label>
+            <span class="field__error" aria-live="polite"></span>
+          </div>
+          <p class="visually-hidden" aria-hidden="true">
+            <label for="company-website">Leave this field empty</label>
+            <input type="text" id="company-website" name="_gotcha" tabindex="-1" autocomplete="off">
+          </p>
+          <button class="btn btn--sun btn--lg btn--block" type="submit" data-submit>Send enquiry</button>
+          <p class="form-status" role="status" aria-live="polite" tabindex="-1" data-form-status></p>
+          <p class="small muted mt-2">Fields marked * are required.</p>
+        </form>
+      </div>
+      <div>
+        <div class="contact-line"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1.6 2L12 12.3 19.4 7Zm15.4 1.9-7.4 5.3a1 1 0 0 1-1.2 0L4 8.9V17h16Z"/></svg>
+          <span><span class="contact-line__label">Email</span>
+            <span class="contact-line__value"><a href="mailto:hello@example.com" data-setup="email address">hello@example.com</a></span></span>
+        </div>
+        <div class="contact-line"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1Z"/></svg>
+          <span><span class="contact-line__label">Phone</span>
+            <span class="contact-line__value"><a href="tel:+353000000000" data-setup="phone number">+353 (0)00 000 0000</a></span></span>
+        </div>
+        <div class="contact-line"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2a7 7 0 0 0-7 7c0 5.3 7 13 7 13s7-7.7 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 14.5 9 2.5 2.5 0 0 1 12 11.5Z"/></svg>
+          <span><span class="contact-line__label">Based in</span>
+            <span class="contact-line__value">Killorglin, Co. Kerry</span></span>
+        </div>
+        <div class="contact-line"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8Zm1-13h-2v6l5 3 1-1.7-4-2.3Z"/></svg>
+          <span><span class="contact-line__label">Response time</span>
+            <span class="contact-line__value">Within one working day</span></span>
+        </div>
+        <h3 class="h-sm mt-4" style="color:#fff">Covering</h3>
+        <div class="tag-cloud">
+          <span class="tag">Killorglin</span><span class="tag">Killarney</span><span class="tag">Tralee</span><span class="tag">Dingle</span><span class="tag">Kenmare</span><span class="tag">Cahersiveen</span><span class="tag">Listowel</span><span class="tag">Castleisland</span><span class="tag">Ring of Kerry</span><span class="tag">Dingle Peninsula</span><span class="tag">Ballybunion</span><span class="tag">Waterville</span>
+        </div>
+        <p class="small muted mt-3">Travel within County Kerry is included in every quoted price.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+  <div class="lightbox__bar">
+    <button class="lightbox__btn" type="button" data-lb-close aria-label="Close image viewer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7 2.9 18.3 9.2 12 2.9 5.7 4.3 4.3l6.3 6.3 6.3-6.3Z"/></svg></button>
+  </div>
+  <div class="lightbox__stage">
+    <img data-lb-image alt="">
+    <button class="lightbox__btn lightbox__nav lightbox__nav--prev" type="button" data-lb-prev aria-label="Previous image"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15.4 4.6 8 12l7.4 7.4 1.4-1.4L10.8 12l6-6Z"/></svg></button>
+    <button class="lightbox__btn lightbox__nav lightbox__nav--next" type="button" data-lb-next aria-label="Next image"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.6 4.6 16 12l-7.4 7.4-1.4-1.4 6-6-6-6Z"/></svg></button>
+  </div>
+  <p class="lightbox__cap"><strong data-lb-title></strong><span data-lb-meta></span></p>
+  <p class="visually-hidden" role="status" aria-live="polite" data-lb-live></p>
+</div>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>Kerry Drone Photography</h3>
+        <p class="small">Aerial film, stills and footage licensing across County Kerry. Based in Killorglin, Co. Kerry.</p>
+        <div class="social mt-3">
+          <a href="#" aria-label="Instagram (add your profile link)" data-setup="social links">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4Zm9.65 1.5a1.25 1.25 0 1 1-1.25 1.25A1.25 1.25 0 0 1 17.25 5.5ZM12 7a5 5 0 1 1-5 5 5 5 0 0 1 5-5Zm0 2a3 3 0 1 0 3 3 3 3 0 0 0-3-3Z"/></svg>
+          </a>
+          <a href="#" aria-label="Facebook (add your profile link)" data-setup="social links">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 0 0-1.56 19.88v-7h-2.5V12h2.5V9.85c0-2.48 1.48-3.85 3.74-3.85a15.2 15.2 0 0 1 2.22.2v2.44h-1.25c-1.23 0-1.62.77-1.62 1.56V12h2.75l-.44 2.9h-2.31v7A10 10 0 0 0 12 2Z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <h3>Site</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services &amp; pricing</a></li>
+          <li><a href="licensing.html">Licensing</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Services</h3>
+        <ul>
+          <li><a href="services.html#property">Property &amp; holiday lets</a></li>
+          <li><a href="services.html#tourism">Tourism &amp; hospitality</a></li>
+          <li><a href="services.html#inspection">Roof &amp; site inspection</a></li>
+          <li><a href="licensing.html#packages">Content packages</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="mailto:hello@example.com" data-setup="email address">hello@example.com</a></li>
+          <li><a href="tel:+353000000000" data-setup="phone number">+353 (0)00 000 0000</a></li>
+          <li>Killorglin, Co. Kerry</li>
+          <li><a href="index.html#enquire">Request a quote</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span data-year>2026</span> Kerry Drone Photography. All photography on this site was taken by us in County Kerry.</p>
+      <p><a href="privacy.html">Privacy &amp; data</a> · <a href="licensing.html#terms">Licence terms</a></p>
+    </div>
+  </div>
+</footer>
+<script src="js/site.js" defer></script>
+</body>
+</html>

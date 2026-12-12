@@ -1,0 +1,162 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load gallery_tags %}
+
+{% block title %}Kerry Drone Photography - Aerial Prints & Art{% endblock %}
+
+{% block content %}
+<div class="space-y-12">
+    <!-- Hero Section -->
+    <div class="text-center py-12 sm:py-16">
+        <h1 class="text-5xl font-bold text-gray-900 sm:text-6xl tracking-tight">
+            Kerry From Above
+        </h1>
+        <p class="mt-6 text-xl text-gray-500 max-w-2xl mx-auto leading-relaxed">
+            Aerial drone photography of Ireland's Wild Atlantic Way.
+            Each image captured from the skies over County Kerry — available as prints, canvas, and framed artwork.
+        </p>
+        <div class="mt-8 flex justify-center gap-4">
+            <a href="{% url 'gallery:photo-list' %}"
+               class="inline-flex items-center px-6 py-3 bg-gray-900 text-white rounded-lg font-medium hover:bg-gray-800 transition-colors">
+                Browse Gallery
+            </a>
+            <a href="{% url 'gallery:photo-list' %}?featured=1"
+               class="inline-flex items-center px-6 py-3 bg-white text-gray-700 border border-gray-300 rounded-lg font-medium hover:bg-gray-50 transition-colors">
+                ⭐ Featured Picks
+            </a>
+        </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="grid grid-cols-3 gap-4 max-w-lg mx-auto text-center">
+        <div>
+            <p class="text-3xl font-bold text-gray-900" id="session-count">{{ session_count }}</p>
+            <p class="text-sm text-gray-500 mt-1">Flight Sessions</p>
+        </div>
+        <div>
+            <p class="text-3xl font-bold text-gray-900" id="photo-count">{{ photo_count }}</p>
+            <p class="text-sm text-gray-500 mt-1">Photos</p>
+        </div>
+        <div>
+            <p class="text-3xl font-bold text-gray-900">Kerry</p>
+            <p class="text-sm text-gray-500 mt-1">Ireland 🇮🇪</p>
+        </div>
+    </div>
+
+    <!-- Featured Photos -->
+    {% if featured_photos %}
+    <div>
+        <h2 class="text-2xl font-bold text-gray-900 mb-6">Featured Shots</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+            {% for photo in featured_photos %}
+            {% photo_url photo 'web' as feat_url %}
+            <div class="group relative overflow-hidden rounded-lg bg-gray-100 aspect-[4/3]">
+                <a href="{% url 'gallery:photo-detail' photo.pk %}">
+                    {% if feat_url %}
+                        <img src="{{ feat_url }}"
+                             alt="{{ photo.caption|default:photo.session.location_name }}"
+                             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                             loading="lazy" />
+                    {% else %}
+                        <div class="w-full h-full flex items-center justify-center text-gray-400">
+                            <svg class="w-12 h-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+                            </svg>
+                        </div>
+                    {% endif %}
+
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <div class="absolute bottom-0 left-0 right-0 p-3">
+                            <p class="text-white text-sm font-medium">{{ photo.session.location_name }}</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="mt-6 text-center">
+            <a href="{% url 'gallery:photo-list' %}"
+               class="text-gray-600 hover:text-gray-900 font-medium transition-colors">
+                View all {{ photo_count }} photos →
+            </a>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Recent Sessions -->
+    {% if recent_sessions %}
+    <div>
+        <h2 class="text-2xl font-bold text-gray-900 mb-6">Recent Sessions</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for session in recent_sessions %}
+            <a href="{% url 'gallery:photo-list' %}?session={{ session.slug }}" class="group block">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow">
+                    <div class="aspect-[16/9] bg-gray-100 overflow-hidden">
+                        {% if session.cover_photo %}
+                            {% photo_url session.cover_photo 'web' as cover_url %}
+                            {% if cover_url %}
+                                <img src="{{ cover_url }}"
+                                     alt="{{ session.title }}"
+                                     class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                            {% else %}
+                                <div class="w-full h-full flex items-center justify-center text-gray-300 bg-gradient-to-br from-gray-100 to-gray-200">
+                                    <div class="text-center">
+                                        <span class="text-3xl">🚁</span>
+                                        <p class="text-xs mt-1 text-gray-400">{{ session.photo_count }} photos</p>
+                                    </div>
+                                </div>
+                            {% endif %}
+                        {% else %}
+                            <div class="w-full h-full flex items-center justify-center text-gray-300 bg-gradient-to-br from-gray-100 to-gray-200">
+                                <div class="text-center">
+                                    <span class="text-3xl">🚁</span>
+                                    <p class="text-xs mt-1 text-gray-400">{{ session.photo_count }} photos</p>
+                                </div>
+                            </div>
+                        {% endif %}
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-gray-900 group-hover:text-gray-600 transition-colors">
+                            {{ session.title }}
+                        </h3>
+                        <p class="text-sm text-gray-500 mt-1">
+                            📍 {{ session.location_name }} &bull;
+                            📷 {{ session.photo_count }} photos
+                        </p>
+                    </div>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- How It Works -->
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-8 sm:p-12">
+        <h2 class="text-2xl font-bold text-gray-900 text-center mb-8">How It Works</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-8">
+            <div class="text-center">
+                <div class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center mx-auto text-2xl">
+                    🔍
+                </div>
+                <h3 class="mt-4 font-semibold text-gray-900">1. Browse</h3>
+                <p class="mt-2 text-sm text-gray-500">Explore aerial photos from sessions across Kerry's coastline, mountains, and towns.</p>
+            </div>
+            <div class="text-center">
+                <div class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center mx-auto text-2xl">
+                    🖼️
+                </div>
+                <h3 class="mt-4 font-semibold text-gray-900">2. Choose</h3>
+                <p class="mt-2 text-sm text-gray-500">Pick your size and style — prints, canvas, or framed. From A4 to large format.</p>
+            </div>
+            <div class="text-center">
+                <div class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center mx-auto text-2xl">
+                    📦
+                </div>
+                <h3 class="mt-4 font-semibold text-gray-900">3. Receive</h3>
+                <p class="mt-2 text-sm text-gray-500">Printed and delivered to your door. Free delivery within Kerry, Ireland-wide shipping available.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,147 @@
+{% extends 'base.html' %}
+
+{% block title %}About - Kerry From Above{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto space-y-12 py-8">
+    <!-- About -->
+    <div class="space-y-6">
+        <h1 class="text-4xl font-bold text-gray-900 tracking-tight">About</h1>
+        <div class="prose prose-lg text-gray-600 space-y-4">
+            <p>
+                <strong>Kerry From Above</strong> is a collection of aerial drone photography
+                captured across County Kerry, Ireland — from the Wild Atlantic Way coastline
+                to the mountains of the Iveragh Peninsula.
+            </p>
+            <p>
+                Every image is shot using a DJI Mini 3 Pro drone, capturing perspectives
+                of Kerry that are impossible to see from ground level. Rossbeigh strand at sunset,
+                the Gap of Dunloe dusted with snow, Cromane estuary at dusk — familiar places
+                seen from an entirely new angle.
+            </p>
+            <p>
+                All photos are available as high-quality prints, stretched canvas, or framed
+                artwork — printed on demand by professional fulfilment partners and delivered
+                directly to your door.
+            </p>
+        </div>
+    </div>
+
+    <!-- Print Info -->
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-8 space-y-6">
+        <h2 class="text-2xl font-bold text-gray-900">Print Quality</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+                <h3 class="font-semibold text-gray-900 mb-2">Fine Art Prints</h3>
+                <p class="text-sm text-gray-500">
+                    Giclée printed on 200gsm matte paper with archival inks.
+                    Vibrant colours that won't fade. Available in A4 and A3.
+                </p>
+            </div>
+            <div>
+                <h3 class="font-semibold text-gray-900 mb-2">Framed Prints</h3>
+                <p class="text-sm text-gray-500">
+                    Real wood frame with glass front and professional mounting.
+                    Ready to hang straight out of the box.
+                </p>
+            </div>
+            <div>
+                <h3 class="font-semibold text-gray-900 mb-2">Canvas</h3>
+                <p class="text-sm text-gray-500">
+                    Gallery-wrapped canvas on a solid wood stretcher bar.
+                    3.5cm depth, finished sides. No frame needed.
+                </p>
+            </div>
+            <div>
+                <h3 class="font-semibold text-gray-900 mb-2">Digital Downloads</h3>
+                <p class="text-sm text-gray-500">
+                    Full resolution JPG file for personal or commercial use.
+                    Perfect for custom printing at your local print shop.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pricing -->
+    <div class="bg-gray-50 rounded-xl p-8 space-y-4">
+        <h2 class="text-2xl font-bold text-gray-900">Pricing</h2>
+        <div class="space-y-3">
+            <div class="flex justify-between items-center py-3 border-b border-gray-200">
+                <span class="text-gray-700 font-medium">A4 Matte Print (21 × 30cm)</span>
+                <span class="font-bold text-gray-900">€25</span>
+            </div>
+            <div class="flex justify-between items-center py-3 border-b border-gray-200">
+                <span class="text-gray-700 font-medium">A3 Matte Print (30 × 42cm)</span>
+                <span class="font-bold text-gray-900">€40</span>
+            </div>
+            <div class="flex justify-between items-center py-3 border-b border-gray-200">
+                <span class="text-gray-700 font-medium">A3 Framed Print (Black Wood)</span>
+                <span class="font-bold text-gray-900">€75</span>
+            </div>
+            <div class="flex justify-between items-center py-3 border-b border-gray-200">
+                <span class="text-gray-700 font-medium">50 × 70cm Canvas (Gallery Wrap)</span>
+                <span class="font-bold text-gray-900">€95</span>
+            </div>
+            <div class="flex justify-between items-center py-3">
+                <span class="text-gray-700 font-medium">Digital Download (Full Resolution)</span>
+                <span class="font-bold text-gray-900">€10</span>
+            </div>
+        </div>
+        <p class="text-sm text-gray-400 mt-4">
+            Free delivery within Kerry. Ireland-wide delivery €5. Custom sizes and bulk orders available on request.
+        </p>
+    </div>
+
+    <!-- Contact -->
+    <div class="space-y-6">
+        <h2 class="text-2xl font-bold text-gray-900">Get in Touch</h2>
+        <p class="text-gray-500">
+            Interested in a print? Have a specific location in mind? Running an Airbnb and want
+            something unique for your walls? Get in touch.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4">
+            <a href="mailto:shanewhelan89@gmail.com?subject=Kerry%20From%20Above%20-%20Enquiry"
+               class="inline-flex items-center justify-center px-6 py-3 bg-gray-900 text-white rounded-lg font-medium hover:bg-gray-800 transition-colors">
+                📧 Email Me
+            </a>
+            <a href="https://instagram.com/wheeldogg"
+               class="inline-flex items-center justify-center px-6 py-3 bg-white text-gray-700 border border-gray-300 rounded-lg font-medium hover:bg-gray-50 transition-colors"
+               target="_blank" rel="noopener">
+                📸 Instagram
+            </a>
+        </div>
+    </div>
+
+    <!-- For Businesses -->
+    <div class="bg-indigo-50 rounded-xl p-8 space-y-4">
+        <h2 class="text-2xl font-bold text-gray-900">For Airbnbs & Businesses</h2>
+        <p class="text-gray-600">
+            Looking to give your holiday rental, office, or restaurant a local touch?
+            I offer bulk discounts for multiple prints and can capture aerial shots of
+            your specific property or location.
+        </p>
+        <ul class="space-y-2 text-sm text-gray-600">
+            <li class="flex items-start gap-2">
+                <span class="text-indigo-500 mt-0.5">✓</span>
+                <span>Bulk discounts for 3+ prints</span>
+            </li>
+            <li class="flex items-start gap-2">
+                <span class="text-indigo-500 mt-0.5">✓</span>
+                <span>Custom aerial photography of your property</span>
+            </li>
+            <li class="flex items-start gap-2">
+                <span class="text-indigo-500 mt-0.5">✓</span>
+                <span>Consistent framing and sizing for sets</span>
+            </li>
+            <li class="flex items-start gap-2">
+                <span class="text-indigo-500 mt-0.5">✓</span>
+                <span>Commercial licensing available</span>
+            </li>
+        </ul>
+        <a href="mailto:shanewhelan89@gmail.com?subject=Kerry%20From%20Above%20-%20Business%20Enquiry"
+           class="inline-block mt-2 text-indigo-600 font-medium hover:text-indigo-500 transition-colors">
+            Enquire about business orders →
+        </a>
+    </div>
+</div>
+{% endblock %}

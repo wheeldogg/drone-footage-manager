@@ -1,0 +1,21 @@
+{
+  "name": "Kerry Drone Photography",
+  "short_name": "Kerry Drone",
+  "description": "Aerial film, stills and footage licensing across County Kerry.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#0a1119",
+  "theme_color": "#0a1119",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "images/kerry-coast-spit-wide-480.jpg",
+      "sizes": "480x270",
+      "type": "image/jpeg"
+    }
+  ]
+}

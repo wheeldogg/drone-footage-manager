@@ -1,0 +1,27 @@
+# Flask web framework
+Flask==3.0.0
+Werkzeug==3.0.1
+
+# Image processing
+Pillow==10.1.0
+numpy==1.24.3
+
+# Optional: OpenAI for advanced AI features
+# Uncomment if you want to use OpenAI API
+# openai==1.3.0
+
+# Environment variables
+python-dotenv==1.0.0
+
+# EXIF data handling
+exif==1.6.0
+piexif==1.1.3
+
+# Additional image processing utilities
+scipy==1.11.4
+
+# For production deployment
+gunicorn==21.2.0
+
+# Development tools (optional)
+flask-cors==4.0.0

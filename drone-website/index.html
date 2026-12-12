@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kerry Drone Photography - Aerial Views of The Kingdom | Local Service</title>
+    <meta name="description" content="Professional drone photography in Kerry. Capturing stunning aerial views of properties, events, and landscapes across Killorglin, Tralee, Killarney and beyond.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: linear-gradient(to bottom, #f7fafb 0%, #ffffff 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header with more earthy, local feel */
+        header {
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-section h1 {
+            font-size: 1.3rem;
+            color: #1e4d2b;
+            font-weight: 600;
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+        }
+
+        .logo-section .tagline {
+            font-size: 0.85rem;
+            color: #6b7280;
+            font-weight: normal;
+        }
+
+        .drone-icon {
+            width: 36px;
+            height: 36px;
+            fill: #1e4d2b;
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: #4b5563;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #1e4d2b;
+        }
+
+        .header-book-btn {
+            background: #1e4d2b;
+            color: white;
+            padding: 0.65rem 1.75rem;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 0.95rem;
+        }
+
+        .header-book-btn:hover {
+            background: #163a21;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(30, 77, 43, 0.2);
+        }
+
+        /* Hero Section with Kerry green tones */
+        .hero {
+            background: linear-gradient(135deg, rgba(30, 77, 43, 0.92), rgba(34, 139, 34, 0.85)),
+                        url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600') center/cover;
+            padding: 5rem 0 6rem;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero h2 {
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            font-weight: 700;
+        }
+
+        .hero .subtitle {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            opacity: 0.95;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            margin-bottom: 2rem;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #1e4d2b;
+            padding: 0.9rem 2.2rem;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(255,255,255,0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            padding: 0.9rem 2.2rem;
+            border: 2px solid white;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #1e4d2b;
+            transform: translateY(-2px);
+        }
+
+        /* Local badge */
+        .local-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            color: #1e4d2b;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #6b7280;
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Portfolio Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+            cursor: pointer;
+            background: #f9fafb;
+            height: 260px;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
+            color: white;
+            padding: 1.5rem;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid #e5e7eb;
+        }
+
+        .service-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+            border-color: #1e4d2b;
+        }
+
+        .service-icon {
+            width: 50px;
+            height: 50px;
+            margin: 0 auto 1rem;
+            fill: #1e4d2b;
+        }
+
+        .service-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            color: #1e4d2b;
+        }
+
+        .service-card p {
+            color: #6b7280;
+            margin-bottom: 1.2rem;
+            font-size: 0.95rem;
+        }
+
+        .service-price {
+            font-size: 1.8rem;
+            color: #1e4d2b;
+            font-weight: bold;
+            margin-bottom: 0.3rem;
+        }
+
+        .price-note {
+            font-size: 0.85rem;
+            color: #9ca3af;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: linear-gradient(to bottom, #f9fafb, #ffffff);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .contact-info {
+            padding: 2rem;
+        }
+
+        .contact-info h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #1e4d2b;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.3rem;
+            color: #6b7280;
+        }
+
+        .contact-item svg {
+            width: 22px;
+            height: 22px;
+            margin-right: 1rem;
+            fill: #1e4d2b;
+        }
+
+        .booking-form {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+            border: 1px solid #e5e7eb;
+        }
+
+        .form-group {
+            margin-bottom: 1.3rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.4rem;
+            color: #374151;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.65rem;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #1e4d2b;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        .form-submit {
+            background: #1e4d2b;
+            color: white;
+            padding: 0.9rem 2rem;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .form-submit:hover {
+            background: #163a21;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(30, 77, 43, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            background: #1f2937;
+            color: white;
+            padding: 2.5rem 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #d1d5db;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            width: 36px;
+            height: 36px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+
+        .social-links a:hover {
+            background: #1e4d2b;
+        }
+
+        .social-links svg {
+            width: 18px;
+            height: 18px;
+            fill: white;
+        }
+
+        /* Modal for Gallery */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+        }
+
+        .modal-content {
+            margin: 5% auto;
+            display: block;
+            width: 80%;
+            max-width: 1000px;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 45px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .modal-close:hover {
+            color: #1e4d2b;
+        }
+
+        /* Kerry locations showcase */
+        .kerry-showcase {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-top: 2rem;
+            border: 1px solid #e5e7eb;
+        }
+
+        .kerry-showcase h4 {
+            font-size: 1.1rem;
+            color: #1e4d2b;
+            margin-bottom: 1rem;
+        }
+
+        .location-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .location-tag {
+            background: #f3f4f6;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            color: #4b5563;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav {
+                display: none;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.1rem;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+        }
+
+        /* Loading Animation */
+        .fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(15px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo-section">
+                <svg class="drone-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M5,1C5,1.55 5.45,2 6,2H8V4H6C3.79,4 2,5.79 2,8V9H4V8C4,6.9 4.9,6 6,6H8V8L6,10H7.41L10.5,6.89C10.96,7.5 11.19,8.26 11.09,9.04L9,13H6A2,2 0 0,1 4,11H2A4,4 0 0,0 6,15H9.41L12,10.11L14.59,15H18A4,4 0 0,0 22,11H20A2,2 0 0,1 18,13H15L12.91,9.04C12.81,8.26 13.04,7.5 13.5,6.89L16.59,10H18L16,8V6H18C19.1,6 20,6.9 20,8V9H22V8C22,5.79 20.21,4 18,4H16V2H18C18.55,2 19,1.55 19,1M12,7A1,1 0 0,0 11,8A1,1 0 0,0 12,9A1,1 0 0,0 13,8A1,1 0 0,0 12,7M5,18V21H8V23H11V21H13V23H16V21H19V18H16V20H13V18H11V20H8V18H5Z"/>
+                </svg>
+                <h1>Kerry Drone Photography <span class="tagline">· Local Service</span></h1>
+            </div>
+            <nav>
+                <a href="#home">Home</a>
+                <a href="#portfolio">Portfolio</a>
+                <a href="#services">Services</a>
+                <a href="#contact">Contact</a>
+                <a href="#booking" class="header-book-btn">Book Session</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h2 class="fade-in">Capture Kerry from Above</h2>
+            <div class="subtitle fade-in">Professional Aerial Photography & Video</div>
+            <p class="fade-in">From the Dingle Peninsula to the Ring of Kerry, from Killarney's lakes to Ballybunion's beaches - see your property, event, or business from a stunning new perspective with local drone services.</p>
+            <div class="hero-buttons fade-in">
+                <a href="#portfolio" class="btn-primary">View Portfolio</a>
+                <a href="#booking" class="btn-secondary">Get Quote</a>
+            </div>
+            <div class="local-badge fade-in">
+                📍 Based in Killorglin · Serving all of County Kerry
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="section">
+        <div class="container">
+            <h2 class="section-title">Kerry Portfolio</h2>
+            <p class="section-subtitle">Showcasing the beauty of The Kingdom from above</p>
+
+            <div class="gallery">
+                <div class="gallery-item" onclick="openModal(this)">
+                    <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800" alt="Kerry Property Photography">
+                    <div class="gallery-overlay">
+                        <h3>Property Showcase</h3>
+                        <p>Real estate photography across Kerry</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" onclick="openModal(this)">
+                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800" alt="MacGillycuddy's Reeks">
+                    <div class="gallery-overlay">
+                        <h3>Kerry Mountains</h3>
+                        <p>MacGillycuddy's Reeks & Carrauntoohil views</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" onclick="openModal(this)">
+                    <img src="https://images.unsplash.com/photo-1527004760902-426b67c5a290?w=800" alt="Kerry Beaches">
+                    <div class="gallery-overlay">
+                        <h3>Coastal Views</h3>
+                        <p>Inch Beach, Banna Strand & Ballybunion</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" onclick="openModal(this)">
+                    <img src="https://images.unsplash.com/photo-1519904981063-b0cf448d479e?w=800" alt="Killarney National Park">
+                    <div class="gallery-overlay">
+                        <h3>Killarney National Park</h3>
+                        <p>Lakes, castles, and ancient woodlands</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" onclick="openModal(this)">
+                    <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=800" alt="Farm Surveys">
+                    <div class="gallery-overlay">
+                        <h3>Agricultural Surveys</h3>
+                        <p>Farm mapping and livestock monitoring</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" onclick="openModal(this)">
+                    <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800" alt="Construction Sites">
+                    <div class="gallery-overlay">
+                        <h3>Construction Progress</h3>
+                        <p>Site documentation and progress tracking</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section">
+        <div class="container">
+            <h2 class="section-title">Services & Pricing</h2>
+            <p class="section-subtitle">Simple, transparent pricing for quality aerial services</p>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <svg class="service-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M10,2V4.26L12,5.59V4H22V19H17V21H22A2,2 0 0,0 24,19V4A2,2 0 0,0 22,2H10M7.5,5L0,10V21H15V10L7.5,5M14,6V6.93L15.61,8H16V6H14M18,6V8H20V6H18M7.5,7.5L13,11V19H10V13H5V19H2V11L7.5,7.5M18,10V12H20V10H18M18,14V16H20V14H18Z"/>
+                    </svg>
+                    <h3>Property Photography</h3>
+                    <p>Professional aerial shots for estate agents and homeowners. Perfect for property listings.</p>
+                    <div class="service-price">€150</div>
+                    <div class="price-note">1-hour session + editing</div>
+                </div>
+
+                <div class="service-card">
+                    <svg class="service-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M8.5,12.5L11,15.5L14.5,11L19,17H5M21,19V5A2,2 0 0,0 19,3H5A2,2 0 0,0 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19Z"/>
+                    </svg>
+                    <h3>Special Events</h3>
+                    <p>Weddings, festivals, GAA matches, and community events captured from unique angles.</p>
+                    <div class="service-price">€250</div>
+                    <div class="price-note">Half-day coverage</div>
+                </div>
+
+                <div class="service-card">
+                    <svg class="service-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M9.5,9L7.5,11L9,12.5L11,10.5L9.5,9M14.5,9L13,10.5L15,12.5L16.5,11L14.5,9M9,15.5L7.5,17L9.5,19L11,17.5L9,15.5M14.5,15L13,16.5L15,18.5L16.5,17L14.5,15M2,2V8H4.28L5.57,4H20V2H2M2,10V12H8V10H2M10,10V12H16V10H10M2,14V16H8V14H2M10,14V16H16V14H10M2,18V20H8V18H2M10,18V20H16V18H10M18,8.5V22H20V8.5L18.5,7L17,8.5L15.5,7L14,8.5L12.5,7L11,8.5L9.5,7L8,8.5L6.5,7L5,8.5L4,7.5V20H6V22H2V7.5L3.5,6L5,7.5L6.5,6L8,7.5L9.5,6L11,7.5L12.5,6L14,7.5L15.5,6L17,7.5L18.5,6L20,7.5V6H18V8.5Z"/>
+                    </svg>
+                    <h3>Inspection Services</h3>
+                    <p>Safe roof and building inspections. Detailed imagery for insurance or maintenance.</p>
+                    <div class="service-price">€120</div>
+                    <div class="price-note">Per inspection + report</div>
+                </div>
+
+                <div class="service-card">
+                    <svg class="service-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M7.07,18.28C7.5,17.38 10.12,16.5 12,16.5C13.88,16.5 16.5,17.38 16.93,18.28C15.57,19.36 13.86,20 12,20C10.14,20 8.43,19.36 7.07,18.28M18.36,16.83C16.93,15.09 13.46,14.5 12,14.5C10.54,14.5 7.07,15.09 5.64,16.83C4.62,15.5 4,13.82 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,13.82 19.38,15.5 18.36,16.83M12,6C10.06,6 8.5,7.56 8.5,9.5C8.5,11.44 10.06,13 12,13C13.94,13 15.5,11.44 15.5,9.5C15.5,7.56 13.94,6 12,6M12,11A1.5,1.5 0 0,1 10.5,9.5A1.5,1.5 0 0,1 12,8A1.5,1.5 0 0,1 13.5,9.5A1.5,1.5 0 0,1 12,11Z"/>
+                    </svg>
+                    <h3>Family Portraits</h3>
+                    <p>Unique aerial family photos with Kerry's stunning landscapes. Includes 10 high-quality prints.</p>
+                    <div class="service-price">€100</div>
+                    <div class="price-note">30-min session + prints</div>
+                </div>
+
+                <div class="service-card">
+                    <svg class="service-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12,16L19.36,10.27L21,9L12,2L3,9L4.63,10.27M12,18.54L4.62,12.81L3,14.07L12,21.07L21,14.07L19.37,12.8L12,18.54Z"/>
+                    </svg>
+                    <h3>Business Showcase</h3>
+                    <p>Aerial footage for hotels, golf courses, farms, and tourism businesses.</p>
+                    <div class="service-price">€200</div>
+                    <div class="price-note">Photos + promotional video</div>
+                </div>
+
+                <div class="service-card">
+                    <svg class="service-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M5,6H23V18H5A2,2 0 0,1 3,16V8A2,2 0 0,1 5,6M5,8V16H21V8H5M7,10H9V14H7V10M11,10H13V14H11V10M15,10H17V14H15V10Z"/>
+                    </svg>
+                    <h3>Custom Package</h3>
+                    <p>Have a unique project? Let's discuss your specific needs and create a custom solution.</p>
+                    <div class="service-price">Contact</div>
+                    <div class="price-note">for quote</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Booking Section -->
+    <section id="contact" class="section contact-section">
+        <div class="container">
+            <h2 class="section-title">Book Your Session</h2>
+            <p class="section-subtitle">Professional drone services across County Kerry</p>
+
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Get in Touch</h3>
+                    <div class="contact-item">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M6.62,10.79C8.06,13.62 10.38,15.94 13.21,17.38L15.41,15.18C15.69,14.9 16.08,14.82 16.43,14.93C17.55,15.3 18.75,15.5 20,15.5A1,1 0 0,1 21,16.5V20A1,1 0 0,1 20,21A17,17 0 0,1 3,4A1,1 0 0,1 4,3H7.5A1,1 0 0,1 8.5,4C8.5,5.25 8.7,6.45 9.07,7.57C9.18,7.92 9.1,8.31 8.82,8.59L6.62,10.79Z"/>
+                        </svg>
+                        <span>087 123 4567</span>
+                    </div>
+                    <div class="contact-item">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M20,4H4C2.89,4 2,4.89 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V6C22,4.89 21.1,4 20,4M17,17H7V15H17M17,13H7V11H17M20,9H17V6H20"/>
+                        </svg>
+                        <span>info@kerrydrone.ie</span>
+                    </div>
+                    <div class="contact-item">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12,11.5A2.5,2.5 0 0,1 9.5,9A2.5,2.5 0 0,1 12,6.5A2.5,2.5 0 0,1 14.5,9A2.5,2.5 0 0,1 12,11.5M12,2A7,7 0 0,0 5,9C5,14.25 12,22 12,22C12,22 19,14.25 19,9A7,7 0 0,0 12,2Z"/>
+                        </svg>
+                        <span>Based in Killorglin, Co. Kerry</span>
+                    </div>
+                    <div class="contact-item">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12,2C6.48,2 2,6.48 2,12C2,17.52 6.48,22 12,22C17.52,22 22,17.52 22,12C22,6.48 17.52,2 12,2M12.5,17L7.5,12L8.91,10.59L12.5,14.17L16.09,10.59L17.5,12L12.5,17Z"/>
+                        </svg>
+                        <span>Fully Licensed & Insured</span>
+                    </div>
+
+                    <div class="kerry-showcase">
+                        <h4>Areas We Cover:</h4>
+                        <div class="location-tags">
+                            <span class="location-tag">Killorglin</span>
+                            <span class="location-tag">Killarney</span>
+                            <span class="location-tag">Tralee</span>
+                            <span class="location-tag">Dingle</span>
+                            <span class="location-tag">Kenmare</span>
+                            <span class="location-tag">Cahersiveen</span>
+                            <span class="location-tag">Listowel</span>
+                            <span class="location-tag">Castleisland</span>
+                            <span class="location-tag">Ring of Kerry</span>
+                            <span class="location-tag">Dingle Peninsula</span>
+                        </div>
+                    </div>
+
+                    <h3 style="margin-top: 2rem;">What You Get:</h3>
+                    <ul style="color: #6b7280; padding-left: 20px; line-height: 1.8;">
+                        <li>Professional DJI Mini 4 Pro drone</li>
+                        <li>4K video & high-resolution photos</li>
+                        <li>100+ GB of raw footage available</li>
+                        <li>Professional editing included</li>
+                        <li>Quick 48-hour turnaround</li>
+                        <li>Optional high-quality prints</li>
+                        <li>Weather-flexible scheduling</li>
+                    </ul>
+                </div>
+
+                <div id="booking" class="booking-form">
+                    <form id="bookingForm">
+                        <div class="form-group">
+                            <label for="name">Your Name*</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email*</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone*</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="service">Service Type*</label>
+                            <select id="service" name="service" required>
+                                <option value="">Select a service</option>
+                                <option value="property">Property Photography (€150)</option>
+                                <option value="event">Event Coverage (€250)</option>
+                                <option value="inspection">Inspection Service (€120)</option>
+                                <option value="family">Family Portrait Session (€100)</option>
+                                <option value="business">Business Showcase (€200)</option>
+                                <option value="custom">Custom Package</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="date">Preferred Date*</label>
+                            <input type="date" id="date" name="date" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="location">Location in Kerry*</label>
+                            <input type="text" id="location" name="location" placeholder="e.g., Killarney, Dingle, Tralee..." required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Project Details</label>
+                            <textarea id="message" name="message" placeholder="Tell us about your project..."></textarea>
+                        </div>
+
+                        <button type="submit" class="form-submit">Request Booking</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="#home">Home</a>
+                    <a href="#portfolio">Portfolio</a>
+                    <a href="#services">Services</a>
+                    <a href="#contact">Contact</a>
+                </div>
+
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2.04C6.5 2.04 2 6.53 2 12.06C2 17.06 5.66 21.21 10.44 21.96V14.96H7.9V12.06H10.44V9.85C10.44 7.34 11.93 5.96 14.22 5.96C15.31 5.96 16.45 6.15 16.45 6.15V8.62H15.19C13.95 8.62 13.56 9.39 13.56 10.18V12.06H16.34L15.89 14.96H13.56V21.96A10 10 0 0 0 22 12.06C22 6.53 17.5 2.04 12 2.04Z"/>
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M7.8,2H16.2C19.4,2 22,4.6 22,7.8V16.2A5.8,5.8 0 0,1 16.2,22H7.8C4.6,22 2,19.4 2,16.2V7.8A5.8,5.8 0 0,1 7.8,2M7.6,4A3.6,3.6 0 0,0 4,7.6V16.4C4,18.39 5.61,20 7.6,20H16.4A3.6,3.6 0 0,0 20,16.4V7.6C20,5.61 18.39,4 16.4,4H7.6M17.25,5.5A1.25,1.25 0 0,1 18.5,6.75A1.25,1.25 0 0,1 17.25,8A1.25,1.25 0 0,1 16,6.75A1.25,1.25 0 0,1 17.25,5.5M12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9Z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div style="text-align: center; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); color: #9ca3af;">
+                <p>&copy; 2024 Kerry Drone Photography · Supporting local Kerry businesses</p>
+                <p style="margin-top: 0.3rem; font-size: 0.85rem;">Fully licensed IAA operator · Professional indemnity insurance</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal for Image Viewing -->
+    <div id="imageModal" class="modal">
+        <span class="modal-close" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form submission handler
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Get form data
+            const formData = new FormData(this);
+            const data = {};
+            formData.forEach((value, key) => {
+                data[key] = value;
+            });
+
+            // Here you would normally send the data to a server
+            // For now, we'll just show an alert
+            alert(`Thank you for your booking request!\n\nService: ${data.service}\nDate: ${data.date}\nLocation: ${data.location}\n\nWe'll contact you within 24 hours to confirm your booking.\n\nLooking forward to capturing Kerry from above for you!`);
+
+            // Reset the form
+            this.reset();
+        });
+
+        // Gallery modal functionality
+        function openModal(element) {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            const img = element.querySelector('img');
+
+            modal.style.display = 'block';
+            modalImg.src = img.src;
+        }
+
+        function closeModal() {
+            document.getElementById('imageModal').style.display = 'none';
+        }
+
+        // Close modal when clicking outside the image
+        window.onclick = function(event) {
+            const modal = document.getElementById('imageModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('.section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Set minimum date to today for the date picker
+        const dateInput = document.getElementById('date');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+    </script>
+</body>
+</html>

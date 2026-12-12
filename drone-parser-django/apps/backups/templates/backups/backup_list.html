@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block title %}Backups - Drone CMS{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <!-- Header -->
+    <div class="md:flex md:items-center md:justify-between">
+        <div class="flex-1 min-w-0">
+            <h1 class="text-2xl font-bold leading-7 text-gray-900 sm:text-3xl sm:truncate">
+                Backup Jobs
+            </h1>
+        </div>
+        <div class="mt-4 flex md:mt-0 md:ml-4">
+            <a href="{% url 'backups:run-backup' %}"
+               class="ml-3 inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                Run Backup
+            </a>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    {% if schedules %}
+    <div class="bg-white shadow rounded-lg p-4">
+        <h3 class="text-sm font-medium text-gray-900 mb-3">Quick Actions</h3>
+        <div class="flex flex-wrap gap-2">
+            {% for schedule in schedules %}
+            <a href="{% url 'backups:run-scheduled' schedule.id %}"
+               class="inline-flex items-center px-3 py-1.5 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                Run {{ schedule.name }}
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Filters -->
+    <div class="bg-white shadow rounded-lg p-4">
+        <div class="flex flex-wrap gap-4">
+            <div>
+                <label for="status-filter" class="block text-sm font-medium text-gray-700">Status</label>
+                <select id="status-filter"
+                        class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md"
+                        hx-get="{% url 'backups:backup-list' %}"
+                        hx-target="#backup-table"
+                        hx-trigger="change"
+                        hx-include="[name='type']"
+                        name="status">
+                    <option value="">All Statuses</option>
+                    {% for status_value, status_label in statuses %}
+                    <option value="{{ status_value }}" {% if request.GET.status == status_value %}selected{% endif %}>
+                        {{ status_label }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div>
+                <label for="type-filter" class="block text-sm font-medium text-gray-700">Type</label>
+                <select id="type-filter"
+                        class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md"
+                        hx-get="{% url 'backups:backup-list' %}"
+                        hx-target="#backup-table"
+                        hx-trigger="change"
+                        hx-include="[name='status']"
+                        name="type">
+                    <option value="">All Types</option>
+                    {% for type_value, type_label in backup_types %}
+                    <option value="{{ type_value }}" {% if request.GET.type == type_value %}selected{% endif %}>
+                        {{ type_label }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Backup Table -->
+    <div id="backup-table">
+        {% include 'backups/partials/backup_table.html' %}
+    </div>
+</div>
+{% endblock %}

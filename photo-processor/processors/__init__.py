@@ -1,0 +1,1 @@
+# Image processing modules for drone photo optimization

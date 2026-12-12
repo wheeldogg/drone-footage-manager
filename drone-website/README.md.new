@@ -1,0 +1,71 @@
+# Kerry Drone Photography — website
+
+A static marketing and lead-capture site for an aerial photography and footage-licensing business
+in County Kerry. No build step, no dependencies, no framework — open `index.html` and it works.
+
+## Pages
+
+| File | Purpose |
+|---|---|
+| `index.html` | Hero, credentials, services overview, portfolio preview, licensing teaser, process, trust, FAQ, enquiry form |
+| `services.html` | Each service in detail with fixed pricing, packages, and commercial fine print |
+| `licensing.html` | Licence tiers and rate card, content packages, licence terms in plain English |
+| `portfolio.html` | Full gallery with subject filters and a keyboard-accessible lightbox |
+| `privacy.html` | GDPR privacy notice covering enquiries, client files and drone-specific privacy |
+
+Supporting files: `css/site.css` (one stylesheet), `js/site.js` (one script),
+`images/` (responsive JPEG + WebP), `favicon.svg`, `site.webmanifest`, `robots.txt`, `sitemap.xml`.
+
+## Run it locally
+
+```bash
+cd drone-website
+python3 -m http.server 8000
+# http://localhost:8000
+```
+
+Opening `index.html` directly with `file://` also works, but a local server is closer to production
+and is required for the setup banner's localhost check to behave predictably.
+
+## Before publishing
+
+**Read [`SETUP.md`](SETUP.md).** Contact details, the site domain, the form endpoint and two
+compliance fields are intentionally left as placeholders so nothing fabricated ships. On localhost
+an orange banner lists whatever is still unfilled on the current page.
+
+## How it's built
+
+**Plain HTML/CSS/JS, served as files.** The site is small, changes rarely, and needs to be editable
+by hand a year from now — a framework would cost more than it returns here.
+
+- **CSS**: one stylesheet, custom properties for the design tokens at the top. Layout is CSS grid
+  with `auto-fit`/`minmax`, so it reflows without device-specific breakpoints; type scales with
+  `clamp()`. The palette is drawn from the photography itself — Atlantic slate against the gold of
+  a low winter sun.
+- **JS**: progressive enhancement only. Navigation, the lightbox, portfolio filters, form validation
+  and scroll reveals all degrade to working HTML when JavaScript is off or fails.
+- **Images**: every photograph is the owner's own work, shot in Kerry. Each is served at four widths
+  in WebP with JPEG fallback via `<picture>`/`srcset`, with explicit `width`/`height` to prevent
+  layout shift. EXIF — including drone GPS coordinates — is stripped from all of them.
+- **Accessibility**: skip link, visible focus rings, landmark regions, one `<h1>` per page, real
+  `<button>` elements for interactive controls, a focus-trapped lightbox with Escape and arrow-key
+  support, live regions for form and filter feedback, and `prefers-reduced-motion` honoured.
+- **SEO**: per-page titles, descriptions and canonicals; Open Graph and Twitter cards;
+  JSON-LD for `ProfessionalService`, `FAQPage`, `BreadcrumbList` and `ImageGallery`; `sitemap.xml`
+  and `robots.txt`.
+
+## Editing
+
+Because the pages are static, the shared header and footer are duplicated across all five files.
+When changing navigation, contact details or footer content, change it in all five — or use `sed`,
+as shown in `SETUP.md`.
+
+Adding a portfolio image is documented in `SETUP.md` §6, including the ImageMagick command used to
+produce the existing responsive set.
+
+## Business context
+
+Market research, pricing rationale, target customers and the launch plan live alongside this folder:
+`BUSINESS_ANALYSIS.md`, `KERRY_MARKET_GUIDE.md`, `GETTING_STARTED.md`, `DRONE_IDEAS.md`.
+Service pricing on the site comes from `BUSINESS_ANALYSIS.md`; the licensing rate card does not —
+see `SETUP.md` §3.

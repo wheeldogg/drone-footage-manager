@@ -9,6 +9,8 @@ Automated workflow for managing DJI drone footage with smart organization, cloud
 - ☁️ **Dropbox Integration** - Automatic cloud backup with online-only option to save space
 - 🧹 **Safe Cleanup** - Verifies backup before deleting from SD card
 - 📊 **Project Tracking** - View all projects and storage usage at a glance
+- 🎬 **Multi-Platform Video Creator** - One command creates YouTube, Instagram, and Shorts videos
+- 📸 **Batch Photo Resizer** - Creates all social media sizes in one run
 
 ## Configuration
 
@@ -121,6 +123,10 @@ sequence index in the set name (`001_0567` → the date of clip `0567`).
 | **drone-summary.sh** | View all projects and stats | `./scripts/drone-summary.sh` |
 | **drone-extract-frames.sh** | Pull still photos out of a video | `./scripts/drone-extract-frames.sh 0669 [--at 1:23]` |
 | **fix-mixed-dates.sh** | Separate mixed date folders | `./scripts/fix-mixed-dates.sh` |
+| **wheeldogg-video-creator.sh** | Multi-platform video generator | `./scripts/wheeldogg-video-creator.sh` |
+| **wheeldogg-batch.sh** | Batch photo resizer for social media | `./scripts/wheeldogg-batch.sh "PHOTOS/folder"` |
+| **extract-short-clips.sh** | Extract YouTube Short & Instagram from edited video | `./scripts/extract-short-clips.sh --video final.mov --start 1:16` |
+| **vanbient-import.sh** | Import Zoom H6E audio to Dropbox by date | `./scripts/vanbient-import.sh` |
 
 ## Extracting Photos From Video
 
@@ -155,9 +161,9 @@ Requires `ffmpeg` (`brew install ffmpeg`).
 
 ## Documentation
 
+- **HOW_TO_RUN_ME.md** - **Main guide with streamlined workflows** (start here!)
 - **README.md** - This file (overview)
 - **DRONE_SD_WORKFLOW.md** - Complete workflow guide
-- **QUICK_COMMANDS.txt** - Quick reference card
 - **SPEC.md** - Technical specification
 - **IMPROVEMENTS.md** - Suggested enhancements
 
@@ -188,6 +194,89 @@ If files from multiple dates ended up in one folder:
 ```bash
 ./scripts/fix-mixed-dates.sh
 # Choose option 1 to separate
+```
+
+## Video Creation (wheeldogg)
+
+**One command creates 3 videos:** YouTube full, Instagram clip, and YouTube Short.
+
+### Quick Start
+```bash
+cd ~/Dropbox/DroneFootage/2025/MM-Month/YOUR_PROJECT/
+
+# 1. Create folders with your selected content:
+mkdir -p "VIDEO/USE THESE"    # Your best video clips
+mkdir -p "PHOTOS/INSTAGRAM"   # Your selected photos
+mkdir MUSIC                   # One music file (mp3/wav)
+
+# 2. Run video creator
+~/Documents/workspace/projects/drone-footage-manager/scripts/wheeldogg-video-creator.sh
+
+# Or skip photos:
+~/Documents/workspace/projects/drone-footage-manager/scripts/wheeldogg-video-creator.sh --no-photos
+```
+
+### Output Files
+| File | Format | Duration | Platform |
+|------|--------|----------|----------|
+| `wheeldogg_youtube.mp4` | 1920x1080 | Full song | YouTube |
+| `wheeldogg_instagram.mp4` | 1920x1080 | 60 sec | Instagram Reels |
+| `wheeldogg_short.mp4` | 1080x1920 | 60 sec | YouTube Shorts |
+
+**Features:**
+- Videos play forward then reversed (doubles footage)
+- Photos get Ken Burns effect (zoom/pan)
+- Loops content if shorter than music
+- Audio fade-out on short clips
+
+See **HOW_TO_RUN_ME.md** for full documentation.
+
+## Short-Form Content Extraction
+
+**Extract clips from your manually-edited final video** for YouTube Shorts and Instagram.
+
+### Workflow
+1. Edit your `final_video.mov` in your video editor (DaVinci Resolve, Premiere, etc.)
+2. Find a good 60-second segment (note the start time)
+3. Run the extraction script
+
+### Quick Start
+```bash
+# Extract from 1 minute 16 seconds
+./scripts/extract-short-clips.sh \
+  --video ~/Dropbox/DroneFootage/2026/01-January/2026-01-17_Drone_Footage/VIDEO/final_video.mov \
+  --start 1:16
+
+# Or use seconds
+./scripts/extract-short-clips.sh --video final_video.mov --start 76
+```
+
+### Options
+| Flag | Description | Default |
+|------|-------------|---------|
+| `-v, --video` | Source video path | required |
+| `-s, --start` | Start time (seconds or MM:SS) | required |
+| `-d, --duration` | Clip duration in seconds | 60 |
+| `-o, --output` | Output directory | same as video |
+| `-f, --fade` | Audio fade-out seconds | 3 |
+| `--formats` | `youtube`, `instagram`, or `all` | all |
+
+### Output Files
+| File | Resolution | Aspect | Platform |
+|------|------------|--------|----------|
+| `{name}_youtube_short.mp4` | 1080x1920 | 9:16 vertical | YouTube Shorts, TikTok |
+| `{name}_instagram.mp4` | 1920x1080 | 16:9 horizontal | Instagram Reels, Feed |
+
+### Examples
+```bash
+# Just YouTube Short
+./scripts/extract-short-clips.sh -v video.mov -s 45 --formats youtube
+
+# 30-second clips with 5-second fade
+./scripts/extract-short-clips.sh -v video.mov -s 2:00 -d 30 -f 5
+
+# Output to specific folder
+./scripts/extract-short-clips.sh -v video.mov -s 1:30 -o ~/Desktop/uploads
 ```
 
 ## Storage Tips
@@ -277,16 +366,34 @@ Contributions welcome! See [IMPROVEMENTS.md](IMPROVEMENTS.md) for suggested enha
 │      Sync            │
 └──────────┬───────────┘
            │
-           ▼
-┌──────────────────────┐
-│ drone-cleanup-sd.sh  │ ← Verifies backup first
-└──────────┬───────────┘
-           │
-           ▼
-┌──────────────────────┐
-│  SD Card Ready for   │
-│    Next Flight! 🚁   │
-└──────────────────────┘
+     ┌─────┴─────┐
+     │           │
+     ▼           ▼
+┌──────────┐ ┌────────────────────────┐
+│  Cleanup │ │   Create Videos        │
+│ SD Card  │ │  (optional)            │
+└──────────┘ └───────────┬────────────┘
+                         │
+                         ▼
+              ┌─────────────────────────┐
+              │ wheeldogg-video-creator │
+              │  → YouTube full video   │
+              │  → Instagram clip       │
+              │  → YouTube Short        │
+              └───────────┬─────────────┘
+                          │
+                          ▼
+              ┌─────────────────────────┐
+              │   Manual Edit Video     │
+              │  (DaVinci, Premiere)    │
+              └───────────┬─────────────┘
+                          │
+                          ▼
+              ┌─────────────────────────┐
+              │ extract-short-clips.sh  │
+              │  → YouTube Short (9:16) │
+              │  → Instagram (16:9)     │
+              └─────────────────────────┘
 ```
 
 ## License
@@ -295,11 +402,11 @@ MIT License - Free to use and modify
 
 ## Author
 
-Created for efficient drone footage management. Tested and working as of November 2025.
+Created for efficient drone footage management. Tested and working as of February 2026.
 
 ## Support
 
 For issues or questions, see the documentation files:
-- Quick help: `QUICK_COMMANDS.txt`
+- **Main guide: `HOW_TO_RUN_ME.md`** (start here!)
 - Full guide: `DRONE_SD_WORKFLOW.md`
 - Technical details: `SPEC.md`

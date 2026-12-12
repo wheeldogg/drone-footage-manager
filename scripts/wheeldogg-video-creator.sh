@@ -48,6 +48,10 @@ FORMATS="all"             # Which outputs to generate
 SHORT_DURATION=60         # Duration for Instagram/Short clips
 LEGACY_MODE=false         # Single output file mode
 SKIP_PHOTOS=false         # Skip photo processing
+TRIM_START=0              # Default seconds to trim from start (0 = no trim)
+TRIM_END=0                # Default seconds to trim from end (0 = no trim)
+NO_REVERSE=auto           # 'auto' = skip reverse if enough footage, 'true' = never reverse, 'false' = always reverse
+DISTRIBUTE=true           # Distribute clips evenly across music duration (default: true)
 
 # Parse arguments
 while [[ $# -gt 0 ]]; do
@@ -90,9 +94,31 @@ while [[ $# -gt 0 ]]; do
             SKIP_PHOTOS=true
             shift
             ;;
+        --4k|--4K)
+            RESOLUTION="3840x2160"
+            RES_WIDTH=3840
+            RES_HEIGHT=2160
+            shift
+            ;;
+        --trim-start)
+            TRIM_START="$2"
+            shift 2
+            ;;
+        --trim-end)
+            TRIM_END="$2"
+            shift 2
+            ;;
         --photo-duration)
             PHOTO_DURATION="$2"
             shift 2
+            ;;
+        --with-reverse)
+            NO_REVERSE=false
+            shift
+            ;;
+        --no-distribute)
+            DISTRIBUTE=false
+            shift
             ;;
         --resolution)
             RESOLUTION="$2"
@@ -128,6 +154,7 @@ while [[ $# -gt 0 ]]; do
             echo "  --formats <list>        Outputs: youtube, instagram, short, all (default: all)"
             echo "  --short-duration <sec>  Short clip duration (default: 60)"
             echo "  --no-photos             Skip photos, use only video clips"
+            echo "  --4k                    Output in 4K (3840x2160) instead of 1080p"
             echo "  --photo-duration <sec>  Seconds per photo (default: 4)"
             echo "  --resolution <WxH>      Output resolution (default: 1920x1080)"
             echo "  --help                  Show this help"
@@ -139,11 +166,11 @@ while [[ $# -gt 0 ]]; do
             echo "  └── wheeldogg_short.mp4       1080x1920, 60 seconds, vertical (9:16)"
             echo ""
             print_msg $YELLOW "FEATURES:"
-            echo "  - Videos play forward + reversed (doubles footage)"
+            echo "  - All clips distributed evenly across music duration"
             echo "  - Photos get Ken Burns effect (zoom in/out, pan left/right)"
-            echo "  - Content loops if shorter than music"
-            echo "  - Crossfade transitions between clips"
             echo "  - Audio fade-out on short clips"
+            echo "  - Use --with-reverse for forward+reverse effect"
+            echo "  - Use --no-distribute to loop instead of distribute"
             echo ""
             print_msg $GREEN "EXAMPLES:"
             echo "  # Simple: run from project folder"
@@ -181,7 +208,7 @@ auto_detect_folders() {
             if [ -d "$PROJECT_DIR/$folder" ]; then
                 VIDEO_DIR="$PROJECT_DIR/$folder"
                 # Check for nested "USE THESE" or similar subfolder
-                for subfolder in "USE THESE" "USE_THESE" "SELECTED" "FINAL"; do
+                for subfolder in "SELECTED" "USE THESE" "USE_THESE" "FINAL"; do
                     if [ -d "$VIDEO_DIR/$subfolder" ]; then
                         VIDEO_DIR="$VIDEO_DIR/$subfolder"
                         print_msg $GREEN "  Auto-detected videos: $folder/$subfolder/"
@@ -199,7 +226,7 @@ auto_detect_folders() {
         for folder in "PHOTOS" "PHOTO" "photos" "photo"; do
             if [ -d "$PROJECT_DIR/$folder" ]; then
                 # Check for nested INSTAGRAM or similar subfolder first
-                for subfolder in "INSTAGRAM" "USE THESE" "USE_THESE" "SELECTED" "FINAL"; do
+                for subfolder in "SELECTED" "INSTAGRAM" "USE THESE" "USE_THESE" "FINAL"; do
                     if [ -d "$PROJECT_DIR/$folder/$subfolder" ]; then
                         PHOTO_DIR="$PROJECT_DIR/$folder/$subfolder"
                         print_msg $GREEN "  Auto-detected photos: $folder/$subfolder/"
@@ -225,7 +252,7 @@ auto_detect_folders() {
         for folder in "MUSIC" "music" "AUDIO" "audio"; do
             if [ -d "$PROJECT_DIR/$folder" ]; then
                 # Find first audio file in folder
-                for ext in mp3 MP3 wav WAV m4a M4A aac AAC; do
+                for ext in mp3 MP3 wav WAV m4a M4A aac AAC aif AIF aiff AIFF; do
                     FOUND=$(find "$PROJECT_DIR/$folder" -maxdepth 1 -name "*.$ext" -type f | head -1)
                     if [ -n "$FOUND" ]; then
                         MUSIC_FILE="$FOUND"
@@ -297,49 +324,158 @@ CLIP_LIST=""
 CLIP_COUNT=0
 TOTAL_DURATION=0
 
+# Check for TRIMS.txt config file
+TRIMS_FILE="$PROJECT_DIR/VIDEO/TRIMS.txt"
+if [ -f "$TRIMS_FILE" ]; then
+    print_msg $CYAN "Found TRIMS.txt - using custom trim settings"
+fi
+
 if [ -n "$VIDEO_DIR" ] && [ -d "$VIDEO_DIR" ]; then
-    print_msg $BLUE "Processing videos..."
+    # First pass: estimate total duration to decide if reverse is needed
+    print_msg $BLUE "Analyzing videos..."
+    ESTIMATED_DURATION=0
+    VIDEO_COUNT=0
 
     shopt -s nullglob
+    for VIDEO in "$VIDEO_DIR"/*.mp4 "$VIDEO_DIR"/*.MP4 "$VIDEO_DIR"/*.mov "$VIDEO_DIR"/*.MOV; do
+        [ -f "$VIDEO" ] || continue
+        VIDEO_COUNT=$((VIDEO_COUNT + 1))
+
+        BASENAME=$(basename "$VIDEO")
+        VID_NUM=$(echo "$BASENAME" | grep -oE '_[0-9]{4}_' | tr -d '_')
+
+        # Get trim settings
+        VID_TRIM_START=$TRIM_START
+        VID_TRIM_END=0
+
+        if [ -f "$TRIMS_FILE" ] && [ -n "$VID_NUM" ]; then
+            TRIM_LINE=$(grep -E "^0?${VID_NUM#0}" "$TRIMS_FILE" 2>/dev/null | head -1)
+            if [ -n "$TRIM_LINE" ]; then
+                VID_TRIM_START=$(echo "$TRIM_LINE" | awk '{print $2}')
+                VID_TRIM_END=$(echo "$TRIM_LINE" | awk '{print $3}')
+                [ -z "$VID_TRIM_END" ] && VID_TRIM_END=0
+            else
+                DEFAULT_TRIM=$(grep -E "^DEFAULT=" "$TRIMS_FILE" 2>/dev/null | cut -d= -f2)
+                [ -n "$DEFAULT_TRIM" ] && VID_TRIM_START=$DEFAULT_TRIM
+            fi
+        fi
+
+        VID_DURATION=$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "$VIDEO" 2>/dev/null)
+        VID_DURATION_INT=${VID_DURATION%.*}
+
+        if [ "$VID_TRIM_END" -gt 0 ] 2>/dev/null; then
+            VID_DURATION_INT=$((VID_TRIM_END - VID_TRIM_START))
+        elif [ "$VID_TRIM_START" -gt 0 ] 2>/dev/null; then
+            VID_DURATION_INT=$((VID_DURATION_INT - VID_TRIM_START))
+        fi
+
+        ESTIMATED_DURATION=$((ESTIMATED_DURATION + VID_DURATION_INT))
+    done
+
+    print_msg $NC "  Found $VIDEO_COUNT videos, ~${ESTIMATED_DURATION}s total"
+
+    # Auto-decide on reverse: if footage < music, use reverse
+    USE_REVERSE=false
+    if [ "$NO_REVERSE" = "auto" ]; then
+        if [ $ESTIMATED_DURATION -lt $MUSIC_DURATION_INT ]; then
+            USE_REVERSE=true
+            print_msg $YELLOW "  Footage shorter than music - will add reversed clips"
+        else
+            print_msg $GREEN "  Enough footage - no reverse needed"
+        fi
+    elif [ "$NO_REVERSE" = "false" ]; then
+        USE_REVERSE=true
+    fi
+
+    # Second pass: actually process videos
+    print_msg $BLUE "Processing videos..."
+
     for VIDEO in "$VIDEO_DIR"/*.mp4 "$VIDEO_DIR"/*.MP4 "$VIDEO_DIR"/*.mov "$VIDEO_DIR"/*.MOV; do
         [ -f "$VIDEO" ] || continue
 
         BASENAME=$(basename "$VIDEO")
         print_msg $YELLOW "  Processing: $BASENAME"
 
+        # Extract video number (e.g., 0187 from filename)
+        VID_NUM=$(echo "$BASENAME" | grep -oE '_[0-9]{4}_' | tr -d '_')
+
+        # Get trim settings: check TRIMS.txt first, then use defaults
+        VID_TRIM_START=$TRIM_START
+        VID_TRIM_END=$TRIM_END
+
+        if [ -f "$TRIMS_FILE" ] && [ -n "$VID_NUM" ]; then
+            # Look for this video in TRIMS.txt (match with or without leading zeros)
+            TRIM_LINE=$(grep -E "^0?${VID_NUM#0}" "$TRIMS_FILE" 2>/dev/null | head -1)
+            if [ -n "$TRIM_LINE" ]; then
+                VID_TRIM_START=$(echo "$TRIM_LINE" | awk '{print $2}')
+                VID_TRIM_END=$(echo "$TRIM_LINE" | awk '{print $3}')
+                [ -z "$VID_TRIM_END" ] && VID_TRIM_END=0
+            else
+                # Use DEFAULT from TRIMS.txt if set
+                DEFAULT_TRIM=$(grep -E "^DEFAULT=" "$TRIMS_FILE" 2>/dev/null | cut -d= -f2)
+                [ -n "$DEFAULT_TRIM" ] && VID_TRIM_START=$DEFAULT_TRIM
+            fi
+        fi
+
+        # Build trim options for ffmpeg
+        TRIM_OPTS=""
+        if [ "$VID_TRIM_START" -gt 0 ] 2>/dev/null; then
+            TRIM_OPTS="-ss $VID_TRIM_START"
+        fi
+        if [ "$VID_TRIM_END" -gt 0 ] 2>/dev/null; then
+            # Calculate duration from start to end
+            TRIM_DURATION=$((VID_TRIM_END - VID_TRIM_START))
+            TRIM_OPTS="$TRIM_OPTS -t $TRIM_DURATION"
+        fi
+
         # Get video duration
         VID_DURATION=$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "$VIDEO" 2>/dev/null)
         VID_DURATION_INT=${VID_DURATION%.*}
 
+        # Adjust duration for trims
+        if [ "$VID_TRIM_START" -gt 0 ] 2>/dev/null; then
+            VID_DURATION_INT=$((VID_DURATION_INT - VID_TRIM_START))
+        fi
+        if [ "$VID_TRIM_END" -gt 0 ] 2>/dev/null; then
+            VID_DURATION_INT=$((VID_TRIM_END - VID_TRIM_START))
+        fi
+
+        # Show trim info
+        if [ -n "$TRIM_OPTS" ]; then
+            print_msg $NC "    Trim: start=${VID_TRIM_START}s end=${VID_TRIM_END:-full}s"
+        fi
+
         # Create forward clip (scaled to resolution, no audio)
         FORWARD_CLIP="$TEMP_DIR/clip_${CLIP_COUNT}_forward.mp4"
         FORWARD_LOG="$TEMP_DIR/forward_${CLIP_COUNT}.log"
-        ffmpeg -y -i "$VIDEO" -vf "scale=${RES_WIDTH}:${RES_HEIGHT}:force_original_aspect_ratio=decrease,pad=${RES_WIDTH}:${RES_HEIGHT}:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=$FPS" -an -c:v libx264 -preset fast -crf 23 "$FORWARD_CLIP" 2>"$FORWARD_LOG"
+        ffmpeg -y $TRIM_OPTS -i "$VIDEO" -vf "scale=${RES_WIDTH}:${RES_HEIGHT}:force_original_aspect_ratio=decrease,pad=${RES_WIDTH}:${RES_HEIGHT}:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=$FPS" -an -c:v libx264 -preset fast -crf 18 "$FORWARD_CLIP" 2>"$FORWARD_LOG"
 
         if [ -f "$FORWARD_CLIP" ] && [ -s "$FORWARD_CLIP" ]; then
             CLIP_LIST="$CLIP_LIST $FORWARD_CLIP"
             CLIP_COUNT=$((CLIP_COUNT + 1))
             TOTAL_DURATION=$((TOTAL_DURATION + VID_DURATION_INT))
-            print_msg $GREEN "    Forward: ${VID_DURATION_INT}s"
+            print_msg $GREEN "    ✓ ${VID_DURATION_INT}s"
         else
             print_msg $RED "    Forward encoding failed!"
             tail -5 "$FORWARD_LOG"
         fi
 
-        # Create reversed clip (can be memory intensive for long 4K videos)
-        REVERSE_CLIP="$TEMP_DIR/clip_${CLIP_COUNT}_reverse.mp4"
-        REVERSE_LOG="$TEMP_DIR/reverse_${CLIP_COUNT}.log"
-        print_msg $YELLOW "    Creating reversed clip (this may take a moment)..."
-        ffmpeg -y -i "$VIDEO" -vf "scale=${RES_WIDTH}:${RES_HEIGHT}:force_original_aspect_ratio=decrease,pad=${RES_WIDTH}:${RES_HEIGHT}:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=$FPS,reverse" -an -c:v libx264 -preset fast -crf 23 "$REVERSE_CLIP" 2>"$REVERSE_LOG"
+        # Create reversed clip (only if needed based on auto-detection or explicit flag)
+        if [ "$USE_REVERSE" = true ]; then
+            REVERSE_CLIP="$TEMP_DIR/clip_${CLIP_COUNT}_reverse.mp4"
+            REVERSE_LOG="$TEMP_DIR/reverse_${CLIP_COUNT}.log"
+            print_msg $NC "    Creating reversed clip..."
+            ffmpeg -y $TRIM_OPTS -i "$VIDEO" -vf "scale=${RES_WIDTH}:${RES_HEIGHT}:force_original_aspect_ratio=decrease,pad=${RES_WIDTH}:${RES_HEIGHT}:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=$FPS,reverse" -an -c:v libx264 -preset fast -crf 18 "$REVERSE_CLIP" 2>"$REVERSE_LOG"
 
-        if [ -f "$REVERSE_CLIP" ] && [ -s "$REVERSE_CLIP" ]; then
-            CLIP_LIST="$CLIP_LIST $REVERSE_CLIP"
-            CLIP_COUNT=$((CLIP_COUNT + 1))
-            TOTAL_DURATION=$((TOTAL_DURATION + VID_DURATION_INT))
-            print_msg $GREEN "    Reversed: ${VID_DURATION_INT}s"
-        else
-            print_msg $RED "    Reverse encoding failed!"
-            tail -5 "$REVERSE_LOG"
+            if [ -f "$REVERSE_CLIP" ] && [ -s "$REVERSE_CLIP" ]; then
+                CLIP_LIST="$CLIP_LIST $REVERSE_CLIP"
+                CLIP_COUNT=$((CLIP_COUNT + 1))
+                TOTAL_DURATION=$((TOTAL_DURATION + VID_DURATION_INT))
+                print_msg $GREEN "    ✓ reversed ${VID_DURATION_INT}s"
+            else
+                print_msg $RED "    Reverse encoding failed!"
+                tail -5 "$REVERSE_LOG"
+            fi
         fi
     done
     echo ""
@@ -400,30 +536,61 @@ print_msg $BLUE "Total content duration: ${TOTAL_DURATION}s"
 print_msg $BLUE "Music duration: ${MUSIC_DURATION_INT}s"
 echo ""
 
-# Calculate if we need to loop content
-if [ $TOTAL_DURATION -lt $MUSIC_DURATION_INT ]; then
-    LOOPS_NEEDED=$(echo "scale=0; ($MUSIC_DURATION_INT / $TOTAL_DURATION) + 1" | bc)
-    print_msg $YELLOW "Content shorter than music - will loop ${LOOPS_NEEDED}x"
-fi
-
 # Create concat file
 print_msg $BLUE "Combining clips..."
 CONCAT_FILE="$TEMP_DIR/concat.txt"
 > "$CONCAT_FILE"
 
-# Add clips to concat file, looping if needed
-CURRENT_DURATION=0
-while [ $CURRENT_DURATION -lt $MUSIC_DURATION_INT ]; do
+# Distribute mode: trim each clip to fit evenly within music duration
+if [ "$DISTRIBUTE" = true ] && [ $CLIP_COUNT -gt 0 ]; then
+    # Calculate target duration per clip
+    TARGET_PER_CLIP=$(echo "scale=2; $MUSIC_DURATION_INT / $CLIP_COUNT" | bc)
+    TARGET_PER_CLIP_INT=${TARGET_PER_CLIP%.*}
+    [ -z "$TARGET_PER_CLIP_INT" ] && TARGET_PER_CLIP_INT=10
+
+    print_msg $CYAN "Distributing $CLIP_COUNT clips across ${MUSIC_DURATION_INT}s"
+    print_msg $NC "  Target per clip: ~${TARGET_PER_CLIP_INT}s"
+
+    CLIP_IDX=0
     for CLIP in $CLIP_LIST; do
-        if [ $CURRENT_DURATION -ge $MUSIC_DURATION_INT ]; then
-            break
-        fi
-        echo "file '$CLIP'" >> "$CONCAT_FILE"
+        CLIP_IDX=$((CLIP_IDX + 1))
         CLIP_DUR=$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "$CLIP" 2>/dev/null)
         CLIP_DUR_INT=${CLIP_DUR%.*}
-        CURRENT_DURATION=$((CURRENT_DURATION + CLIP_DUR_INT))
+
+        if [ "$CLIP_DUR_INT" -gt "$TARGET_PER_CLIP_INT" ]; then
+            # Clip is longer than target - trim it
+            TRIMMED_CLIP="$TEMP_DIR/trimmed_${CLIP_IDX}.mp4"
+            ffmpeg -y -i "$CLIP" -t "$TARGET_PER_CLIP_INT" -c copy "$TRIMMED_CLIP" 2>/dev/null
+            if [ -f "$TRIMMED_CLIP" ]; then
+                echo "file '$TRIMMED_CLIP'" >> "$CONCAT_FILE"
+                print_msg $NC "  Clip $CLIP_IDX: ${CLIP_DUR_INT}s → ${TARGET_PER_CLIP_INT}s"
+            fi
+        else
+            # Clip is shorter than or equal to target - use full clip
+            echo "file '$CLIP'" >> "$CONCAT_FILE"
+            print_msg $NC "  Clip $CLIP_IDX: ${CLIP_DUR_INT}s (full)"
+        fi
     done
-done
+else
+    # Loop mode: repeat clips until music duration is filled
+    if [ $TOTAL_DURATION -lt $MUSIC_DURATION_INT ]; then
+        LOOPS_NEEDED=$(echo "scale=0; ($MUSIC_DURATION_INT / $TOTAL_DURATION) + 1" | bc)
+        print_msg $YELLOW "Content shorter than music - will loop ${LOOPS_NEEDED}x"
+    fi
+
+    CURRENT_DURATION=0
+    while [ $CURRENT_DURATION -lt $MUSIC_DURATION_INT ]; do
+        for CLIP in $CLIP_LIST; do
+            if [ $CURRENT_DURATION -ge $MUSIC_DURATION_INT ]; then
+                break
+            fi
+            echo "file '$CLIP'" >> "$CONCAT_FILE"
+            CLIP_DUR=$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "$CLIP" 2>/dev/null)
+            CLIP_DUR_INT=${CLIP_DUR%.*}
+            CURRENT_DURATION=$((CURRENT_DURATION + CLIP_DUR_INT))
+        done
+    done
+fi
 
 # Concatenate all clips
 COMBINED_VIDEO="$TEMP_DIR/combined.mp4"

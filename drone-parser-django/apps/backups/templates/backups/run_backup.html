@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block title %}Run Backup - Drone CMS{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto">
+    <!-- Header -->
+    <div class="md:flex md:items-center md:justify-between mb-6">
+        <div class="flex-1 min-w-0">
+            <h1 class="text-2xl font-bold leading-7 text-gray-900 sm:text-3xl sm:truncate">
+                Run New Backup
+            </h1>
+        </div>
+    </div>
+
+    <!-- Quick Schedules -->
+    {% if schedules %}
+    <div class="bg-white shadow rounded-lg p-6 mb-6">
+        <h3 class="text-lg font-medium text-gray-900 mb-4">Run from Schedule</h3>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {% for schedule in schedules %}
+            <a href="{% url 'backups:run-scheduled' schedule.id %}"
+               class="relative block w-full border-2 border-gray-300 border-dashed rounded-lg p-6 text-center hover:border-gray-400 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                <svg class="mx-auto h-8 w-8 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                </svg>
+                <span class="mt-2 block text-sm font-medium text-gray-900">{{ schedule.name }}</span>
+                <span class="mt-1 block text-xs text-gray-500">{{ schedule.get_backup_type_display }}</span>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Manual Backup Form -->
+    <div class="bg-white shadow rounded-lg p-6">
+        <h3 class="text-lg font-medium text-gray-900 mb-4">Manual Backup</h3>
+        <form method="post" class="space-y-6">
+            {% csrf_token %}
+
+            <div>
+                <label for="id_backup_type" class="block text-sm font-medium text-gray-700">Backup Type</label>
+                <select name="backup_type" id="id_backup_type"
+                        class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md">
+                    <option value="photos">Photos</option>
+                    <option value="videos">Videos</option>
+                    <option value="full">Full Backup</option>
+                    <option value="database">Database</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="id_source_path" class="block text-sm font-medium text-gray-700">Source Path</label>
+                <input type="text" name="source_path" id="id_source_path"
+                       class="mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md"
+                       placeholder="/Volumes/SSD/DroneFootage">
+            </div>
+
+            <div>
+                <label for="id_destination_path" class="block text-sm font-medium text-gray-700">Destination Path</label>
+                <input type="text" name="destination_path" id="id_destination_path"
+                       class="mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md"
+                       placeholder="/Users/swhelan/Dropbox/DroneFootage">
+            </div>
+
+            <div class="flex justify-end space-x-3">
+                <a href="{% url 'backups:backup-list' %}"
+                   class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                    Cancel
+                </a>
+                <button type="submit"
+                        class="inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                    Start Backup
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

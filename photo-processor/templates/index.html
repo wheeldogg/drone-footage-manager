@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drone Photo Processor - Instagram Optimizer</title>
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+    <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/noUiSlider/15.7.1/nouislider.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/noUiSlider/15.7.1/nouislider.min.js"></script>
+</head>
+<body class="bg-gray-50 font-sans">
+    <div class="container mx-auto px-4 py-8 max-w-7xl" x-data="photoProcessor()">
+        <!-- Header -->
+        <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
+            <h1 class="text-3xl font-bold text-gray-800 mb-2">Drone Photo Processor</h1>
+            <p class="text-gray-600">Optimize your drone photos for Instagram with AI assistance</p>
+        </div>
+
+        <!-- Main Content Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Left Panel - Upload & AI Prompt -->
+            <div class="lg:col-span-1 space-y-6">
+                <!-- Upload Section -->
+                <div class="bg-white rounded-lg shadow-sm p-6">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">Upload Photos</h2>
+
+                    <!-- Folder Path Input -->
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Folder Path (Batch)</label>
+                        <div class="flex gap-2">
+                            <input
+                                type="text"
+                                x-model="folderPath"
+                                placeholder="/path/to/instagram/folder"
+                                class="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            >
+                            <button
+                                @click="batchUpload()"
+                                class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition"
+                            >
+                                Load
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Drag & Drop Zone -->
+                    <div
+                        id="dropzone"
+                        class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-blue-400 transition cursor-pointer"
+                        @dragover.prevent="dragOver = true"
+                        @dragleave.prevent="dragOver = false"
+                        @drop.prevent="handleDrop($event)"
+                        :class="{ 'border-blue-400 bg-blue-50': dragOver }"
+                    >
+                        <svg class="w-12 h-12 mx-auto mb-3 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                        </svg>
+                        <p class="text-gray-600">Drag & drop images here</p>
+                        <p class="text-sm text-gray-500 mt-1">or click to browse</p>
+                        <input type="file" id="fileInput" multiple accept="image/*" class="hidden" @change="handleFileSelect($event)">
+                    </div>
+
+                    <!-- File List -->
+                    <div class="mt-4" x-show="uploadedFiles.length > 0">
+                        <h3 class="text-sm font-medium text-gray-700 mb-2">Uploaded Files:</h3>
+                        <div class="space-y-1 max-h-40 overflow-y-auto">
+                            <template x-for="file in uploadedFiles" :key="file.filename">
+                                <div class="flex items-center justify-between p-2 bg-gray-50 rounded">
+                                    <span class="text-sm text-gray-600 truncate" x-text="file.original_name || file.filename"></span>
+                                    <button
+                                        @click="selectFile(file)"
+                                        class="text-xs px-2 py-1 bg-blue-100 text-blue-700 rounded hover:bg-blue-200"
+                                    >
+                                        Select
+                                    </button>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Prompt Section -->
+                <div class="bg-white rounded-lg shadow-sm p-6">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">AI Enhancement</h2>
+                    <textarea
+                        x-model="aiPrompt"
+                        placeholder="Describe how you want to enhance the image...&#10;Examples:&#10;- Make it brighter and more vibrant&#10;- Enhance sunset colors&#10;- Add more contrast for dramatic effect"
+                        class="w-full h-32 px-3 py-2 border border-gray-300 rounded-lg resize-none focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    ></textarea>
+                    <button
+                        @click="aiEnhance()"
+                        :disabled="!currentFile"
+                        class="mt-3 w-full px-4 py-2 bg-gradient-to-r from-purple-500 to-blue-500 text-white rounded-lg hover:from-purple-600 hover:to-blue-600 transition disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                        Apply AI Enhancement
+                    </button>
+                </div>
+
+                <!-- Presets Section -->
+                <div class="bg-white rounded-lg shadow-sm p-6">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">Instagram Presets</h2>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button
+                            @click="applyPreset('instagram_bright')"
+                            :disabled="!currentFile"
+                            class="px-3 py-2 bg-gradient-to-r from-yellow-400 to-orange-400 text-white rounded-lg text-sm hover:from-yellow-500 hover:to-orange-500 transition disabled:opacity-50"
+                        >
+                            Bright & Airy
+                        </button>
+                        <button
+                            @click="applyPreset('moody_landscape')"
+                            :disabled="!currentFile"
+                            class="px-3 py-2 bg-gradient-to-r from-gray-600 to-gray-800 text-white rounded-lg text-sm hover:from-gray-700 hover:to-gray-900 transition disabled:opacity-50"
+                        >
+                            Moody
+                        </button>
+                        <button
+                            @click="applyPreset('golden_hour')"
+                            :disabled="!currentFile"
+                            class="px-3 py-2 bg-gradient-to-r from-amber-500 to-orange-500 text-white rounded-lg text-sm hover:from-amber-600 hover:to-orange-600 transition disabled:opacity-50"
+                        >
+                            Golden Hour
+                        </button>
+                        <button
+                            @click="applyPreset('vibrant_nature')"
+                            :disabled="!currentFile"
+                            class="px-3 py-2 bg-gradient-to-r from-green-500 to-teal-500 text-white rounded-lg text-sm hover:from-green-600 hover:to-teal-600 transition disabled:opacity-50"
+                        >
+                            Vibrant Nature
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center Panel - Image Preview -->
+            <div class="lg:col-span-1">
+                <div class="bg-white rounded-lg shadow-sm p-6">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">Preview</h2>
+
+                    <div class="relative bg-gray-100 rounded-lg overflow-hidden" style="min-height: 400px;">
+                        <template x-if="currentFile">
+                            <div class="relative">
+                                <!-- Original/Processed Toggle -->
+                                <div class="absolute top-2 right-2 z-10 bg-white rounded-lg shadow-sm">
+                                    <div class="flex">
+                                        <button
+                                            @click="showOriginal = true"
+                                            :class="showOriginal ? 'bg-blue-500 text-white' : 'bg-white text-gray-700'"
+                                            class="px-3 py-1 text-sm rounded-l-lg transition"
+                                        >
+                                            Original
+                                        </button>
+                                        <button
+                                            @click="showOriginal = false"
+                                            :class="!showOriginal ? 'bg-blue-500 text-white' : 'bg-white text-gray-700'"
+                                            class="px-3 py-1 text-sm rounded-r-lg transition"
+                                        >
+                                            Processed
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Image Display -->
+                                <img
+                                    :src="showOriginal ? currentFile.url : (processedUrl || currentFile.url)"
+                                    class="w-full h-auto"
+                                    alt="Preview"
+                                >
+                            </div>
+                        </template>
+                        <template x-if="!currentFile">
+                            <div class="flex items-center justify-center h-96">
+                                <p class="text-gray-400">No image selected</p>
+                            </div>
+                        </template>
+                    </div>
+
+                    <!-- Export Options -->
+                    <div class="mt-4" x-show="processedUrl">
+                        <div class="flex gap-2">
+                            <input
+                                type="text"
+                                x-model="exportFolder"
+                                placeholder="2025-11-15_GAP_OF_DUNLOE"
+                                class="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                            >
+                            <button
+                                @click="exportImage()"
+                                class="px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition"
+                            >
+                                Export to Dropbox
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel - Manual Adjustments -->
+            <div class="lg:col-span-1">
+                <div class="bg-white rounded-lg shadow-sm p-6">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">Manual Adjustments</h2>
+
+                    <div class="space-y-4">
+                        <!-- Brightness -->
+                        <div>
+                            <label class="flex justify-between text-sm font-medium text-gray-700 mb-2">
+                                <span>Brightness</span>
+                                <span x-text="adjustments.brightness"></span>
+                            </label>
+                            <div id="brightness-slider" class="slider"></div>
+                        </div>
+
+                        <!-- Contrast -->
+                        <div>
+                            <label class="flex justify-between text-sm font-medium text-gray-700 mb-2">
+                                <span>Contrast</span>
+                                <span x-text="adjustments.contrast"></span>
+                            </label>
+                            <div id="contrast-slider" class="slider"></div>
+                        </div>
+
+                        <!-- Saturation -->
+                        <div>
+                            <label class="flex justify-between text-sm font-medium text-gray-700 mb-2">
+                                <span>Saturation</span>
+                                <span x-text="adjustments.saturation"></span>
+                            </label>
+                            <div id="saturation-slider" class="slider"></div>
+                        </div>
+
+                        <!-- Sharpness -->
+                        <div>
+                            <label class="flex justify-between text-sm font-medium text-gray-700 mb-2">
+                                <span>Sharpness</span>
+                                <span x-text="adjustments.sharpness"></span>
+                            </label>
+                            <div id="sharpness-slider" class="slider"></div>
+                        </div>
+
+                        <!-- Highlights -->
+                        <div>
+                            <label class="flex justify-between text-sm font-medium text-gray-700 mb-2">
+                                <span>Highlights</span>
+                                <span x-text="adjustments.highlights"></span>
+                            </label>
+                            <div id="highlights-slider" class="slider"></div>
+                        </div>
+
+                        <!-- Shadows -->
+                        <div>
+                            <label class="flex justify-between text-sm font-medium text-gray-700 mb-2">
+                                <span>Shadows</span>
+                                <span x-text="adjustments.shadows"></span>
+                            </label>
+                            <div id="shadows-slider" class="slider"></div>
+                        </div>
+
+                        <!-- Temperature -->
+                        <div>
+                            <label class="flex justify-between text-sm font-medium text-gray-700 mb-2">
+                                <span>Temperature</span>
+                                <span x-text="adjustments.temperature"></span>
+                            </label>
+                            <div id="temperature-slider" class="slider"></div>
+                        </div>
+
+                        <!-- Tint -->
+                        <div>
+                            <label class="flex justify-between text-sm font-medium text-gray-700 mb-2">
+                                <span>Tint</span>
+                                <span x-text="adjustments.tint"></span>
+                            </label>
+                            <div id="tint-slider" class="slider"></div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="mt-6 space-y-2">
+                        <button
+                            @click="applyAdjustments()"
+                            :disabled="!currentFile"
+                            class="w-full px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition disabled:opacity-50 disabled:cursor-not-allowed"
+                        >
+                            Apply Adjustments
+                        </button>
+                        <button
+                            @click="resetAdjustments()"
+                            class="w-full px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition"
+                        >
+                            Reset All
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Status Messages -->
+        <div
+            x-show="statusMessage"
+            x-transition
+            class="fixed bottom-4 right-4 max-w-sm bg-white rounded-lg shadow-lg p-4"
+        >
+            <div class="flex items-center">
+                <div class="flex-1">
+                    <p class="text-sm font-medium" :class="statusType === 'error' ? 'text-red-600' : 'text-green-600'" x-text="statusMessage"></p>
+                </div>
+                <button @click="statusMessage = ''" class="ml-3 text-gray-400 hover:text-gray-600">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function photoProcessor() {
+            return {
+                uploadedFiles: [],
+                currentFile: null,
+                processedUrl: null,
+                showOriginal: true,
+                dragOver: false,
+                aiPrompt: '',
+                folderPath: '/Users/swhelan/Dropbox/DroneFootage/2025/11-November/2025-11-15_GAP_OF_DUNLOE/PHOTOS/INSTAGRAM',
+                exportFolder: '2025-11-15_GAP_OF_DUNLOE',
+                statusMessage: '',
+                statusType: 'success',
+                adjustments: {
+                    brightness: 0,
+                    contrast: 0,
+                    saturation: 0,
+                    sharpness: 0,
+                    highlights: 0,
+                    shadows: 0,
+                    temperature: 0,
+                    tint: 0
+                },
+                sliders: {},
+
+                init() {
+                    // Initialize drag & drop
+                    const dropzone = document.getElementById('dropzone');
+                    const fileInput = document.getElementById('fileInput');
+
+                    dropzone.addEventListener('click', () => fileInput.click());
+
+                    // Initialize sliders
+                    this.initSliders();
+                },
+
+                initSliders() {
+                    const sliderConfig = {
+                        brightness: { min: -100, max: 100, start: 0 },
+                        contrast: { min: -100, max: 100, start: 0 },
+                        saturation: { min: -100, max: 100, start: 0 },
+                        sharpness: { min: 0, max: 100, start: 0 },
+                        highlights: { min: -100, max: 100, start: 0 },
+                        shadows: { min: -100, max: 100, start: 0 },
+                        temperature: { min: -100, max: 100, start: 0 },
+                        tint: { min: -100, max: 100, start: 0 }
+                    };
+
+                    Object.keys(sliderConfig).forEach(key => {
+                        const slider = document.getElementById(`${key}-slider`);
+                        if (slider) {
+                            this.sliders[key] = noUiSlider.create(slider, {
+                                start: [sliderConfig[key].start],
+                                range: {
+                                    'min': sliderConfig[key].min,
+                                    'max': sliderConfig[key].max
+                                },
+                                step: 1
+                            });
+
+                            this.sliders[key].on('update', (values) => {
+                                this.adjustments[key] = parseInt(values[0]);
+                            });
+                        }
+                    });
+                },
+
+                async handleDrop(event) {
+                    this.dragOver = false;
+                    const files = Array.from(event.dataTransfer.files);
+                    await this.uploadFiles(files);
+                },
+
+                async handleFileSelect(event) {
+                    const files = Array.from(event.target.files);
+                    await this.uploadFiles(files);
+                },
+
+                async uploadFiles(files) {
+                    for (const file of files) {
+                        const formData = new FormData();
+                        formData.append('file', file);
+
+                        try {
+                            const response = await fetch('/upload', {
+                                method: 'POST',
+                                body: formData
+                            });
+
+                            const data = await response.json();
+                            if (data.success) {
+                                this.uploadedFiles.push({
+                                    filename: data.filename,
+                                    url: data.url,
+                                    original_name: file.name
+                                });
+                                this.showStatus('File uploaded successfully', 'success');
+                            }
+                        } catch (error) {
+                            this.showStatus('Upload failed: ' + error.message, 'error');
+                        }
+                    }
+                },
+
+                async batchUpload() {
+                    try {
+                        const response = await fetch('/batch-upload', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ folder_path: this.folderPath })
+                        });
+
+                        const data = await response.json();
+                        if (data.success) {
+                            this.uploadedFiles = data.files;
+                            this.showStatus(`Loaded ${data.count} files`, 'success');
+                        } else {
+                            this.showStatus(data.error, 'error');
+                        }
+                    } catch (error) {
+                        this.showStatus('Batch upload failed: ' + error.message, 'error');
+                    }
+                },
+
+                selectFile(file) {
+                    this.currentFile = file;
+                    this.processedUrl = null;
+                    this.showOriginal = true;
+                },
+
+                async aiEnhance() {
+                    if (!this.currentFile || !this.aiPrompt) return;
+
+                    try {
+                        const response = await fetch('/ai-enhance', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                filename: this.currentFile.filename,
+                                prompt: this.aiPrompt
+                            })
+                        });
+
+                        const data = await response.json();
+                        if (data.success) {
+                            this.processedUrl = data.processed_url;
+                            this.showOriginal = false;
+                            this.showStatus(data.message, 'success');
+
+                            // Update sliders with AI adjustments if provided
+                            if (data.adjustments) {
+                                Object.keys(data.adjustments).forEach(key => {
+                                    if (this.sliders[key]) {
+                                        this.sliders[key].set(data.adjustments[key]);
+                                    }
+                                });
+                            }
+                        } else {
+                            this.showStatus(data.error, 'error');
+                        }
+                    } catch (error) {
+                        this.showStatus('AI enhancement failed: ' + error.message, 'error');
+                    }
+                },
+
+                async applyPreset(preset) {
+                    if (!this.currentFile) return;
+
+                    try {
+                        const response = await fetch('/apply-preset', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                filename: this.currentFile.filename,
+                                preset: preset
+                            })
+                        });
+
+                        const data = await response.json();
+                        if (data.success) {
+                            this.processedUrl = data.processed_url;
+                            this.showOriginal = false;
+                            this.showStatus(data.message, 'success');
+                        } else {
+                            this.showStatus(data.error, 'error');
+                        }
+                    } catch (error) {
+                        this.showStatus('Preset application failed: ' + error.message, 'error');
+                    }
+                },
+
+                async applyAdjustments() {
+                    if (!this.currentFile) return;
+
+                    try {
+                        const response = await fetch('/process', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                filename: this.currentFile.filename,
+                                adjustments: this.adjustments
+                            })
+                        });
+
+                        const data = await response.json();
+                        if (data.success) {
+                            this.processedUrl = data.processed_url;
+                            this.showOriginal = false;
+                            this.showStatus('Adjustments applied successfully', 'success');
+                        } else {
+                            this.showStatus(data.error, 'error');
+                        }
+                    } catch (error) {
+                        this.showStatus('Processing failed: ' + error.message, 'error');
+                    }
+                },
+
+                resetAdjustments() {
+                    Object.keys(this.sliders).forEach(key => {
+                        this.sliders[key].set(0);
+                    });
+                    this.showStatus('Adjustments reset', 'success');
+                },
+
+                async exportImage() {
+                    if (!this.processedUrl) return;
+
+                    const filename = this.processedUrl.split('/').pop();
+
+                    try {
+                        const response = await fetch('/export', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                filename: filename,
+                                folder_date: this.exportFolder
+                            })
+                        });
+
+                        const data = await response.json();
+                        if (data.success) {
+                            this.showStatus('Exported to Dropbox: ' + data.message, 'success');
+                        } else {
+                            this.showStatus(data.error, 'error');
+                        }
+                    } catch (error) {
+                        this.showStatus('Export failed: ' + error.message, 'error');
+                    }
+                },
+
+                showStatus(message, type = 'success') {
+                    this.statusMessage = message;
+                    this.statusType = type;
+                    setTimeout(() => {
+                        this.statusMessage = '';
+                    }, 5000);
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .slider {
+            margin: 8px 0 20px 0;
+        }
+        .noUi-target {
+            background: #f3f4f6;
+            border: none;
+            box-shadow: none;
+            height: 6px;
+        }
+        .noUi-connect {
+            background: #3b82f6;
+        }
+        .noUi-handle {
+            height: 18px;
+            width: 18px;
+            top: -6px;
+            right: -9px;
+            border-radius: 50%;
+            background: white;
+            border: 2px solid #3b82f6;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .noUi-handle:before,
+        .noUi-handle:after {
+            display: none;
+        }
+    </style>
+</body>
+</html>

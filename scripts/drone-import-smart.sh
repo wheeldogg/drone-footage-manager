@@ -136,7 +136,7 @@ import_date() {
     local project_dir="$DEST_BASE/$year/$month_name/$project_name"
 
     print_msg $CYAN "\n--- $project_name ---"
-    mkdir -p "$project_dir"/{VIDEO/RAW,VIDEO/SRT,VIDEO/LRF,PHOTOS/RAW,PHOTOS/INSTAGRAM,PHOTOS/PANORAMA,METADATA,MUSIC}
+    mkdir -p "$project_dir"/{VIDEO/RAW,VIDEO/SRT,VIDEO/LRF,VIDEO/SELECTED,PHOTOS/RAW,PHOTOS/SELECTED,PHOTOS/PANORAMA,METADATA,MUSIC}
 
     copy_by_ext "$date" "MP4" "$project_dir/VIDEO/RAW"
     copy_by_ext "$date" "SRT" "$project_dir/VIDEO/SRT"
